@@ -33,6 +33,49 @@ footer{border-top:1px solid var(--line);margin-top:20px;padding:12px 0;color:var
 .signal-game{border-top:1px solid #332719;margin-top:12px;padding-top:10px}.signal-track{height:32px;position:relative;overflow:hidden;border:1px solid #594329;background:repeating-linear-gradient(90deg,rgba(255,183,77,.08) 0 1px,transparent 1px 10%)}.signal-window{position:absolute;top:0;bottom:0;border-left:1px solid var(--green);border-right:1px solid var(--green);background:rgba(74,222,128,.15)}.signal-sweep{position:absolute;top:0;bottom:0;left:0;width:2px;background:var(--hot);box-shadow:0 0 8px var(--hot);animation:signalSweep var(--sweep-period,2.4s) linear infinite alternate}@keyframes signalSweep{to{left:calc(100% - 2px)}}.signal-scale{display:flex;justify-content:space-between;color:var(--muted);font-size:9px}.signal-game-status{min-height:1.5em;color:var(--amber)}
 @media(prefers-reduced-motion:reduce){.signal-sweep{animation-duration:4s!important}}
 .interference-box{color:var(--hot);letter-spacing:.12em;text-shadow:0 0 5px rgba(255,107,43,.35)}
+#markReaderRead,[data-archive-read]{display:none!important}
+.archive-reader-card .archive-read-status{color:var(--green)}
+.beacon-calibration{border:1px solid #594329;background:repeating-linear-gradient(0deg,rgba(255,183,77,.025) 0 1px,transparent 1px 5px);padding:12px;margin:10px 0}
+.beacon-calibration .calibration-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px}
+.beacon-calibration input[type=range]{accent-color:var(--amber);min-width:180px;flex:1}
+.beacon-calibration output{color:var(--amber);min-width:5ch}
+.beacon-sequence-pad{min-width:44px;min-height:38px;border:1px solid #594329;background:#090a0b;color:var(--amber)}
+.beacon-sequence-pad.lit{background:#ffb74d;color:#060709;box-shadow:0 0 12px rgba(255,183,77,.5)}
+.beacon-lamps{display:flex;gap:7px;margin:10px 0}
+.beacon-lamp{width:18px;height:18px;border:1px solid #594329;background:#111}
+.beacon-lamp.lit{background:var(--hot);box-shadow:0 0 10px var(--hot)}
+.beacon-switch-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:10px 0}
+.beacon-switch-grid label{border:1px solid #594329;padding:8px}
+.beacon-switch-grid select{display:block;width:100%;margin-top:5px}
+.beacon-calibration .notice{margin:8px 0 0}
+#points .panel{border-top:2px solid #64d9ef;background-image:linear-gradient(135deg,rgba(26,95,111,.09),transparent 42%)}
+#points .panel h2,#points .panel .eyebrow{color:#8beaff}
+#points canvas{border-color:#28616c;background-color:#050b0e}
+#manifest .panel{border-top:2px solid #ffbd62;background-image:linear-gradient(135deg,rgba(117,73,25,.1),transparent 42%)}
+#manifest .panel h2,#manifest .panel .eyebrow{color:#ffd08a}
+#manifest canvas{border-color:#73552e}
+#radar .panel{border-top:2px solid #ff6b4a;background-image:linear-gradient(135deg,rgba(126,29,25,.13),transparent 42%)}
+#radar .panel h2,#radar .panel .eyebrow{color:#ff9878}
+#radar canvas{border-color:#71362e;background-color:#0b0809}
+#radarPointMap{cursor:crosshair}
+#triangulator .panel{border-top:2px solid #75d69b;background-image:linear-gradient(135deg,rgba(29,102,61,.1),transparent 42%)}
+#triangulator .panel h2,#triangulator .panel .eyebrow{color:#9aedb4}
+#triangulator canvas{border-color:#326b46;background-color:#050a07}
+#s04 .panel{border-top:2px solid #77c8ff;background-image:linear-gradient(135deg,rgba(36,80,127,.12),transparent 42%)}
+#s04 .panel h2,#s04 .panel .eyebrow{color:#9bd8ff}
+#s04 canvas{border-color:#315c7c;background-color:#05080c}
+#audioArchive .panel{border-top:2px solid #df84ff;background-image:linear-gradient(135deg,rgba(94,35,111,.12),transparent 42%)}
+#audioArchive .panel h2,#audioArchive .panel .eyebrow{color:#e8a4ff}
+#audioArchive canvas{border-color:#683d75;background-color:#09060c}
+#field .panel{border-top:2px solid #f87171;background-image:linear-gradient(135deg,rgba(117,25,29,.12),transparent 42%)}
+#field .panel h2,#field .panel .eyebrow{color:#ff9292}
+#gallery .panel{border-top:2px solid #a3d977;background-image:linear-gradient(135deg,rgba(77,106,38,.12),transparent 42%)}
+#gallery .panel h2,#gallery .panel .eyebrow{color:#c3ef99}
+#evidence .panel{border-top:2px solid #ffb74d;background-image:linear-gradient(135deg,rgba(116,75,27,.12),transparent 42%)}
+#evidence .panel h2,#evidence .panel .eyebrow{color:#ffd38b}
+#engineering .panel{border-top:2px solid #d5d9de;background-image:linear-gradient(135deg,rgba(126,136,146,.1),transparent 42%)}
+#engineering .panel h2,#engineering .panel .eyebrow{color:#e5e8ec}
+@media(max-width:780px){.beacon-switch-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -61,10 +104,17 @@ footer{border-top:1px solid var(--line);margin-top:20px;padding:12px 0;color:var
   </div>
  </section>
  <section class="view" id="radar">
-  <div class="panel"><div class="eyebrow">РАЗДЕЛ 03 // ПЕЛЕНГАТОР ПС-12 → ПС-08 → ПС-03</div><h2>Сведение цепи маяков</h2><p class="tiny muted">Снимите три сигнала, найдите общий азимут и только затем запрашивайте координатный пакет. Найденные точки вручную внесите в РГП-7.</p></div>
+  <div class="panel"><div class="eyebrow">РАЗДЕЛ 03 // ПЕЛЕНГАТОР ТЕКУЩЕЙ ПОДСТАНЦИИ</div><h2>Снятие сигналов маяков</h2><p class="tiny muted">Снимайте сигналы подключённой подстанции, настройте её азимут и формат. После декодирования перенесите азимуты трёх маяков в триангулятор; координата появится только после схождения лучей.</p></div>
   <div class="radar-layout">
-   <div class="panel"><div class="eyebrow">01 // ОСТАТОЧНОЕ ПОЛЕ · dB / АЗИМУТ</div><div class="radar-stepbar"><div id="radarStepCapture" class="radar-step active">1 · ЗАХВАТИТЬ МАЯКИ</div><div id="radarStepBearing" class="radar-step">2 · СВЕСТИ АЗИМУТ</div><div id="radarStepDecode" class="radar-step">3 · ОТКРЫТЬ ПРИВЯЗКИ</div></div><canvas id="radarPlot" class="chartcanvas" width="760" height="350" aria-label="Точечный график затухания по азимуту"></canvas><div class="beacons" id="beacons"></div><div class="radar-controls"><div class="bearing-dial" aria-label="Компасный индикатор пеленга"><span class="north">N</span><span class="east">E</span><span class="south">S</span><span class="west">W</span><i id="bearingNeedle" class="bearing-needle"></i><output id="bearingValueDial" class="bearing-value">000°</output></div><label class="bearing-input">АЗИМУТ ПЕЛЕНГА, 000–359°<input id="azimuth" type="range" min="0" max="359" step="1" value="0" aria-label="Настроить азимут пеленга"><output id="azimuthReadout">000°</output></label></div><div class="radar-decode-row"><label>ДЕКОДЕР ПОСЫЛКИ<select id="decoder"><option value="">-- ВЫБЕРИТЕ ФОРМАТ --</option><option value="CW">CW // ТОНАЛЬНЫЙ</option><option value="HEX">HEX // ШЕСТНАДЦАТЕРИЧНЫЙ</option></select></label><button id="decode">[ СВЕСТИ ПЕЛЕНГ ]</button></div><div id="radarResult" class="notice tiny" style="margin-top:10px">ОЖИДАНИЕ // ВЫБЕРИТЕ ТОЧКУ ПРИЁМА И СНИМИТЕ ТРИ МАЯКА</div></div>
-   <div class="panel"><div class="eyebrow">02 // ПРИЁМНАЯ ТОЧКА И ЦЕПОЧКА</div><h2>Карта точки приёма</h2><label class="tiny muted">ТОЧКА ПРИЁМА ИЗ РГП-7<select id="radarPointSelect"></select></label><canvas id="radarPointMap" width="480" height="430" aria-label="Карта зарегистрированных опорных точек пеленгатора"></canvas><p class="tiny map-hint">ЗАЖМИТЕ ЛЕВУЮ КНОПКУ МЫШИ И ПЕРЕТАЩИТЕ КАРТУ</p><div id="radarPointCoordinates" class="point-coordinates"></div><div class="line"></div><div id="pelenChain" class="pelen-chain" aria-label="Состояние звеньев пеленгации"></div><div id="beaconReadout" class="mono-box">ВЫБЕРИТЕ МАЯК НА ГРАФИКЕ ИЛИ В СПИСКЕ</div><div class="line"></div><p class="notice tiny">КООРДИНАТЫ ПС-08 И ПС-03 ПОЯВЯТСЯ ТОЛЬКО ПОСЛЕ ПОЛНОГО СВЕДЕНИЯ ЦЕПИ. ВНЕСИТЕ ИХ В РГП-7 ВРУЧНУЮ.</p></div>
+   <div class="panel"><div class="eyebrow">01 // ОСТАТОЧНОЕ ПОЛЕ · dB / АЗИМУТ</div><div class="radar-stepbar"><div id="radarStepCapture" class="radar-step active">1 · ЗАХВАТИТЬ МАЯКИ</div><div id="radarStepBearing" class="radar-step">2 · СВЕСТИ АЗИМУТ</div><div id="radarStepDecode" class="radar-step">3 · ДЕКОДИРОВАТЬ ПОСЫЛКУ</div></div><canvas id="radarPlot" class="chartcanvas" width="760" height="350" aria-label="Точечный график затухания по азимуту"></canvas><div class="beacons" id="beacons"></div><div class="radar-controls"><div class="bearing-dial" aria-label="Компасный индикатор пеленга"><span class="north">N</span><span class="east">E</span><span class="south">S</span><span class="west">W</span><i id="bearingNeedle" class="bearing-needle"></i><output id="bearingValueDial" class="bearing-value">000°</output></div><label class="bearing-input">АЗИМУТ ПЕЛЕНГА, 000–359°<input id="azimuth" type="range" min="0" max="359" step="1" value="0" aria-label="Настроить азимут пеленга"><output id="azimuthReadout">000°</output></label></div><div class="radar-decode-row"><label>ДЕКОДЕР ПОСЫЛКИ<select id="decoder"><option value="">-- ВЫБЕРИТЕ ФОРМАТ --</option><option value="CW">CW // ТОНАЛЬНЫЙ</option><option value="HEX">HEX // ШЕСТНАДЦАТЕРИЧНЫЙ</option></select></label><button id="decode">[ СВЕСТИ ПЕЛЕНГ ]</button></div><div id="radarResult" class="notice tiny" style="margin-top:10px">ОЖИДАНИЕ // ВЫБЕРИТЕ ТОЧКУ ПРИЁМА И СНИМИТЕ ТРИ МАЯКА</div></div>
+   <div class="panel"><div class="eyebrow">02 // ПРИЁМНАЯ ТОЧКА И ЦЕПОЧКА</div><h2>Карта точки приёма</h2><label class="tiny muted">ТОЧКА ПРИЁМА ИЗ РГП-7<select id="radarPointSelect"></select></label><canvas id="radarPointMap" width="480" height="430" aria-label="Карта зарегистрированных опорных точек пеленгатора"></canvas><p class="tiny map-hint">ЗАЖМИТЕ ЛЕВУЮ КНОПКУ МЫШИ И ПЕРЕТАЩИТЕ КАРТУ</p><div id="radarPointCoordinates" class="point-coordinates"></div><div class="line"></div><div id="pelenChain" class="pelen-chain" aria-label="Состояние звеньев пеленгации"></div><div id="beaconReadout" class="mono-box">ВЫБЕРИТЕ МАЯК НА ГРАФИКЕ ИЛИ В СПИСКЕ</div><div class="line"></div><p class="notice tiny">ПЕРЕНЕСИТЕ АЗИМУТЫ МАЯКОВ В ТРИАНГУЛЯТОР. КООРДИНАТА ПОЯВИТСЯ ПРИ СХОЖДЕНИИ ТРЁХ ЛУЧЕЙ; ЗАНЕСИТЕ ЕЁ В РГП-7.</p></div>
+  </div>
+ </section>
+ <section class="view" id="triangulator">
+  <div class="panel"><div class="eyebrow">РАЗДЕЛ 04 // ТРИАНГУЛЯЦИЯ ПО ТРЁМ МАЯКАМ</div><h2>Прибор угловой привязки</h2><p class="tiny muted">Точки соответствуют маякам подключённой подстанции. Переносите азимутные ориентиры из пеленгатора вручную; координата появится в точке схождения лучей.</p></div>
+  <div class="sync-layout">
+   <div class="panel"><div class="eyebrow">КАРТА ЛУЧЕЙ // СЕВЕР 000°</div><canvas id="triangulationCanvas" width="800" height="460" aria-label="Схема пересечения трёх пеленгационных лучей"></canvas><div id="triangulationCoordinate" class="notice tiny" style="margin-top:10px">КООРДИНАТЫ НЕ ОПРЕДЕЛЕНЫ</div></div>
+   <div class="panel"><div class="eyebrow">РУЧНОЙ ПЕРЕНОС УГЛОВ</div><h2>Азимуты маяков</h2><div id="triangulationControls"></div><div class="actions"><button id="triangulateSolve" type="button" disabled>[ СВЕСТИ ЛУЧИ ]</button></div><div id="triangulationStatus" class="notice tiny" style="margin-top:10px">ОЖИДАНИЕ // ВЫБЕРИТЕ ПОДКЛЮЧЁННУЮ ПОДСТАНЦИЮ</div></div>
   </div>
  </section>
  <section class="view" id="s04"><div class="sync-layout">
@@ -218,7 +268,8 @@ renderStationConnection=function(){baseStationConnectionRender();if(!state.calib
 const frequencySlider=$("#referenceFrequency");frequencySlider.type="range";frequencySlider.min="48";frequencySlider.max="52";frequencySlider.step=".01";if(!state.calibrated)frequencySlider.value="49.20";frequencySlider.setAttribute("aria-label","Опорная частота от 48 до 52 герц");let frequencyReadout=document.createElement("output");frequencyReadout.className="tiny";frequencyReadout.style.display="block";frequencyReadout.style.color="var(--amber)";frequencyReadout.style.textAlign="right";frequencyReadout.setAttribute("aria-live","polite");frequencySlider.parentElement.appendChild(frequencyReadout);const updateFrequencyReadout=()=>{frequencyReadout.value=Number(frequencySlider.value).toFixed(2)+" Гц";frequencySlider.setAttribute("aria-valuetext",frequencyReadout.value);drawReferenceWave()};frequencySlider.addEventListener("input",updateFrequencyReadout);updateFrequencyReadout();
 function renderStationConnection(){let map=canvas("rose"),panel=map.parentElement,identity=$("#stationIdentity"),list=$("#stationBeacons"),lore=$("#stationLore");if(!identity){let card=document.createElement("div");card.id="stationConnection";card.className="hidden";identity=document.createElement("div");identity.id="stationIdentity";identity.className="mono-box";let title=document.createElement("h3");title.style.marginTop="14px";title.textContent="МАЯКИ ЭТОЙ ПОДСТАНЦИИ";list=document.createElement("div");list.id="stationBeacons";list.className="station-beacon-list";lore=document.createElement("div");lore.id="stationLore";lore.className="notice tiny";card.append(identity,title,list,lore);panel.appendChild(card)}if(!state.calibrated){$("#stationConnection").classList.add("hidden");return}$("#stationConnection").classList.remove("hidden");identity.textContent="СВЯЗЬ УСТАНОВЛЕНА // ПС-12 «СОСНОВЫЙ ТУПИК»\n51 24 12 / 31 09 44 // РЕЛЕЙНЫЙ ПУНКТ, ВЫВЕДЕН ИЗ ШТАТНОЙ СЕТИ В 1979 ГОДУ";list.innerHTML="";beacons.forEach(beacon=>{let row=document.createElement("div"),name=document.createElement("b"),role=document.createElement("span"),status=document.createElement("em");row.className="station-beacon";name.textContent=beacon.id;role.textContent=beacon.id==="EXP-01"?"ВВОДНОЙ РЕПЕР ПС-12":beacon.id==="ANOM-04"?"МОСТОВОЙ МАЯК":"ВОЗДУШНЫЙ РУБЕЖ";status.textContent=state.beacons.includes(beacon.id)?"[ СЧИТАН ]":"[ ОЖИДАЕТ ПЕЛЕНГА ]";row.append(name,role,status);list.appendChild(row)});lore.textContent=state.syncSolved.core?"ПС-12 ПЕРЕДАЛА КООРДИНАТЫ ЯДРА. С-04 ПОДТВЕРДИЛА: ЦЕЛЬ — ОТДЕЛЬНАЯ ПОДСТАНЦИЯ №0.":"ПС-12 — ПРОМЕЖУТОЧНЫЙ УЗЕЛ, НЕ ЯДРО. ЕЁ МАЯКИ ПЕРЕДАЮТ ОТКЛИК НЕИЗВЕСТНОЙ ТОЧКИ; СОПОСТАВЬТЕ ИХ ПЕЛЕНГАТОРОМ."}
 function stationRoseModel(){
- let id=state.activeStationId;
+ let id=state.activeStationId,pointId=state.activeStationPointId;
+ if(!id||!pointId||!state.stationConnections||state.stationConnections[id]!==pointId||!Array.isArray(state.registeredPoints)||!state.registeredPoints.some(point=>point.id===pointId))return null;
  if(id==="ps12")return{id,name:"ПС-12 // СОСНОВЫЙ ТУПИК",nodes:[{x:-150,y:0,id:"ПС-12",label:"СОСНОВЫЙ ТУПИК",kind:"station"},{x:-15,y:-115,id:"EXP-01",label:"КЛЕММА В-2",kind:"beacon"},{x:95,y:0,id:"BUS-12",label:"ОТВЕТ ШИНЫ",kind:"beacon"},{x:-15,y:115,id:"RETURN-12",label:"ВОЗВРАТНЫЙ ИМПУЛЬС",kind:"beacon"},{x:215,y:125,id:"ПС-08",label:"СТАРАЯ ПЕРЕПРАВА",kind:"outbound"}],links:[[0,1],[0,2],[0,3],[2,4]]};
  if(id==="ps08")return{id,name:"ПС-08 // СТАРАЯ ПЕРЕПРАВА",nodes:[{x:-220,y:-125,id:"ПС-12",label:"\u0412\u0425\u041e\u0414\u042f\u0429\u0410\u042f \u041b\u0418\u041d\u0418\u042f",kind:"upstream"},{x:-60,y:0,id:"ПС-08",label:"СТАРАЯ ПЕРЕПРАВА",kind:"station"},{x:105,y:-125,id:"ANOM-04",label:"МОСТОВОЙ РЕПЕР",kind:"beacon"},{x:125,y:0,id:"BRIDGE-08",label:"ОТРАЖЕНИЕ ОПОРЫ",kind:"beacon"},{x:105,y:125,id:"ECHO-08",label:"ЗАПАЗДЫВАЮЩЕЕ ЭХО",kind:"beacon"},{x:235,y:125,id:"ПС-03",label:"СЛЕПОЙ СТВОР",kind:"outbound"}],links:[[0,1],[1,2],[1,3],[1,4],[4,5]]};
  if(id==="ps03")return{id,name:"ПС-03 // СЛЕПОЙ СТВОР",nodes:[{x:-220,y:-125,id:"ПС-08",label:"\u0412\u0425\u041e\u0414\u042f\u0429\u0410\u042f \u041b\u0418\u041d\u0418\u042f",kind:"upstream"},{x:-60,y:0,id:"ПС-03",label:"СЛЕПОЙ СТВОР",kind:"station"},{x:105,y:-125,id:"UAV-STOP",label:"ВОЗВРАТ БОРТА",kind:"beacon"},{x:125,y:0,id:"NULL-03",label:"НУЛЕВОЙ ОТКЛИК",kind:"beacon"},{x:105,y:125,id:"DRIFT-03",label:"СНОС КООРДИНАТ",kind:"beacon"},{x:245,y:125,id:state.radarSolved?"\u041f\u041e\u0414\u0421\u0422\u0410\u041d\u0426\u0418\u042f \u21160":"\u0426\u0415\u041b\u042c \u041f\u041e \u041f\u0415\u041b\u0415\u041d\u0413\u0423",label:state.radarSolved?"\u042f\u0414\u0420\u041e \u041f\u041e\u0414\u0422\u0412\u0415\u0420\u0416\u0414\u0415\u041d\u041e":"\u041a\u041e\u041e\u0420\u0414\u0418\u041d\u0410\u0422\u042b \u041d\u0415 \u0421\u0412\u0415\u0414\u0415\u041d\u042b",kind:"target"}],links:[[0,1],[1,2],[1,3],[1,4],[4,5]]};
@@ -236,8 +287,549 @@ function drawRose(){
 }
 const manifestHeadings=$$("#manifest h2");manifestHeadings[0].textContent="Подключение к подстанции";manifestHeadings[1].textContent="Параметры подключения";$("#roseLocked").textContent="ВЫБЕРИТЕ ЗАРЕГИСТРИРОВАННУЮ ТОЧКУ В РГП-7 И ПРОВЕРЬТЕ НЕСУЩУЮ";$("#roseInstructions").textContent="СХЕМА ПОКАЗЫВАЕТ ПС-12 И СВЯЗАННЫЕ С НЕЙ МАЯКИ. ЦЕЛЕВОЙ ОТКЛИК НЕ ПОДТВЕРЖДЁН КАК ПОДСТАНЦИЯ №0.";$("#verifyPoint").textContent="[ УСТАНОВИТЬ СВЯЗЬ ]";profiles.exp.text="ПС-12 «СОСНОВЫЙ ТУПИК» // РЕЛЕЙНЫЙ ПУНКТ, НЕ ЯДРО // ПЕРЕХВАТ ГРУППЫ «ВОСТОК-2»: «…НЕ ВКЛЮЧАТЬ СВЕТ…»";let calibrationRecord=archiveRecords.find(record=>record.id==="calibration");calibrationRecord.summary="Контрольная схема подключилась к ПС-12 «Сосновый тупик» и обнаружила три связанных маяка.";calibrationRecord.content=["Точка 51 24 12 / 31 09 44 совпала с заброшенной ПС-12 «Сосновый тупик» — промежуточным релейным пунктом, выведенным из штатной сети в 1979 году. Это не Подстанция №0: на старой схеме ПС-12 отмечена как отдельный узел обслуживания линии.","После подключения контрольная схема показала три маяка ПС-12: EXP-01 у вводного шкафа, ANOM-04 у старого моста и UAV-STOP на внешнем воздушном рубеже. Их показания расходятся; ни один маяк по отдельности не указывает на конечный объект.","Сверьте три сигнала на пеленгаторе. Не считайте ПС-12 ядром: её несущая лишь передаёт остаточный отклик неизвестной точки."];let expRecord=archiveRecords.find(record=>record.id==="exp");expRecord.summary="Из несущей релейного пункта извлечено сообщение группы «Восток-2».";expRecord.content=["Сигнал EXP-01 очищен от биений. В пакете обнаружен вызов группы «Восток-2»: «…не включать свет…»","На обложке пакета машинная помета: «ПС-12 — ретранслятор, не источник. Не путать с объектом 0». Конец передачи повреждён; остаётся повторяющийся импульс, похожий на метку границы периметра."];const verifyHandler=$("#verifyPoint").onclick;$("#verifyPoint").onclick=function(){let point=selectedPoint("manifest"),frequency=Number($("#referenceFrequency").value);verifyHandler();if(point&&profileKeyForPoint(point)==="exp"&&Number.isFinite(frequency)&&Math.abs(frequency-50)<=.02&&state.calibrated){$("#coordinateResult").textContent="[ СВЯЗЬ УСТАНОВЛЕНА // ПС-12 «СОСНОВЫЙ ТУПИК» // 50.00 Гц ]";renderStationConnection()}};const originalUnlock=unlock;unlock=function(){originalUnlock();drawRose();renderStationConnection()};const originalBeaconClick=beaconClick;beaconClick=function(beacon){originalBeaconClick(beacon);drawRose();renderStationConnection()};canvas("rose").addEventListener("click",function(event){event.stopImmediatePropagation();let model=stationRoseModel();if(!model){log("NO LINK // NO STATION DIAGRAM");return}let rect=canvas("rose").getBoundingClientRect(),x=(event.clientX-rect.left)*900/rect.width-450,y=(event.clientY-rect.top)*470/rect.height-235,node=model.nodes.reduce((closest,item)=>Math.hypot(x-item.x,y-item.y)<Math.hypot(x-closest.x,y-closest.y)?item:closest,model.nodes[0]);log(model.name+" // "+node.id);tone(700,.08)},true);renderStationConnection();
 calibrationRecord.title="Запись 00-Б · Журнал ПС-12";calibrationRecord.stage="ПОДКЛЮЧЕНИЕ // ПС-12";calibrationRecord.summary="Кравцов фиксирует три импульса на пустой контрольной клемме и указывает путь к переправе.";calibrationRecord.content=["14.11.1987. Вводной кабель снят по ведомости 1979 года. На шинах — 220 В. Проверил контрольную клемму В-2: три коротких импульса через равные интервалы, после третьего стрелка прибора дёрнулась в сторону старой переправы. Это не похоже на питание с фидера.","Над верстаком опять загорелась лампа. Если повторится — рубильник не трогать. Отметку В-2 оставляю на схеме как EXP-01. До моста идти только после сверки компаса.","Улика: EXP-01 — начало цепи, а не источник энергии. Следующий участок линии ведёт к старой переправе и ПС-08."];let anomEntry=archiveRecords.find(record=>record.id==="anom");anomEntry.title="Запись 00-В · Лист обхода ПС-08";anomEntry.stage="ANOM-04 // СТАРАЯ ПЕРЕПРАВА";anomEntry.summary="Поправка компаса и запаздывающее эхо указывают на секционный пункт 03.";anomEntry.content=["15.11.1987. У переправы контрольный импульс повторился дважды. Компас после опоры врёт на семь градусов с небольшим; обратный ход не помогает. Записал оба показания, иначе разницу не заметить.","Под настилом уцелел шкаф ПС-08. Кабель к нему перерезан, но на третьем импульсе внутри щёлкнуло реле. На крышке старый номер секции — 03. Следующий отклик идёт уже не от моста, а со стороны внешней дуги.","Улика: ANOM-04 привязан к ПС-08. Учтите склонение −7.2°; ориентир следующего звена — ПС-03 «Слепой створ»."];let radarEntry=archiveRecords.find(record=>record.id==="radar");radarEntry.title="Запись 00-Г · Телеметрия ПС-03";radarEntry.stage="UAV-STOP // ВНЕШНИЙ РУБЕЖ";radarEntry.summary="Облётчик потерял навигацию у внешней дуги; сведение трёх маяков даёт координаты неизвестной цели.";radarEntry.content=["Декабрь 2024 года. 02:17:09 — подлёт к секционному пункту ПС-03 «Слепой створ». Позиция повторяет предыдущую отметку, хотя аппарат продолжает движение. 02:17:31 — высота по барометру пошла вниз; визуально рельеф не меняется.","02:17:46 — команда на разворот не поступала. Аппарат плавно отвернул от дуги. На обратном канале зарегистрирован импульс: −44 dB, склонение 0.0°. Метка архива: UAV-STOP.","При наложении сигнала ПС-12, поправки переправы и возвратного импульса получается азимут 042°. Координаты: 51 28 42 / 31 14 18. Это только кандидат на ядро: не подписывать цель как Подстанцию №0, пока С-04 не подтвердит несущую."];archiveRenderKey="";function renderRadarProgress(){let ids=["EXP-01","ANOM-04","UAV-STOP"],labels=["ПС-12 // EXP-01","ПС-08 // ANOM-04","ПС-03 // UAV-STOP"],host=$("#pelenChain"),count=ids.filter(id=>state.beacons.includes(id)).length;host.innerHTML="";ids.forEach((id,index)=>{let item=document.createElement("div"),done=state.beacons.includes(id);item.className=done?"done":index===count?"active":"";item.textContent=labels[index]+" // "+(done?"СИГНАЛ СНЯТ":"ОЖИДАНИЕ");host.appendChild(item)});$("#radarStepCapture").classList.toggle("done",count===3);$("#radarStepCapture").classList.toggle("active",count<3);$("#radarStepBearing").classList.toggle("active",count===3&&!state.radarSolved);$("#radarStepBearing").classList.toggle("done",state.radarSolved);$("#radarStepDecode").classList.toggle("active",count===3&&!state.radarSolved);$("#radarStepDecode").classList.toggle("done",state.radarSolved)}const baseBeaconRender=renderBeacons;renderBeacons=function(){baseBeaconRender();$$("#beacons .beacon").forEach((button,index)=>button.classList.toggle("captured",state.beacons.includes(beacons[index].id)));renderRadarProgress()};const baseDecodeClick=$("#decode").onclick;$("#decode").onclick=function(event){baseDecodeClick.call(this,event);renderRadarProgress()};function updateBearingDisplay(){let value=Number($("#azimuth").value),formatted=String(value).padStart(3,"0")+"°";$("#azimuthReadout").value=formatted;$("#bearingValueDial").value=formatted;$("#bearingNeedle").style.transform="rotate("+value+"deg)";$("#azimuth").setAttribute("aria-valuetext",formatted)}$("#azimuth").addEventListener("input",updateBearingDisplay);updateBearingDisplay();drawAll();update();renderStationConnection();if(state.calibrated)$("#coordinateResult").textContent="[ СВЯЗЬ УСТАНОВЛЕНА // ПС-12 «СОСНОВЫЙ ТУПИК» // 50.00 Гц ]";if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches)requestAnimationFrame(animateWaves);
-const radarStations=[{id:"ps12",name:"ПС-12 // СОСНОВЫЙ ТУПИК",lat:"51 24 12",lon:"31 09 44",azimuth:42,decoder:["CW","HEX"],windowWidth:18,sweepPeriod:"3.2s",beacons:[{id:"EXP-01",label:"КЛЕММА В-2",db:-18,declination:"+2.4°",az:42,window:26},{id:"BUS-12",label:"ОТВЕТ ШИНЫ",db:-25,declination:"+1.1°",az:146,window:53},{id:"RETURN-12",label:"ВОЗВРАТНЫЙ ИМПУЛЬС",db:-33,declination:"−0.8°",az:281,window:78}]},{id:"ps08",name:"ПС-08 // СТАРАЯ ПЕРЕПРАВА",lat:"51 26 50",lon:"31 11 03",azimuth:118,decoder:["HEX"],windowWidth:12,sweepPeriod:"2.6s",beacons:[{id:"ANOM-04",label:"МОСТОВОЙ РЕПЕР",db:-31,declination:"−7.2°",az:118,window:23},{id:"BRIDGE-08",label:"ОТРАЖЕНИЕ ОПОРЫ",db:-38,declination:"−5.4°",az:227,window:51},{id:"ECHO-08",label:"ЗАПАЗДЫВАЮЩЕЕ ЭХО",db:-43,declination:"−2.1°",az:319,window:80}]},{id:"ps03",name:"ПС-03 // СЛЕПОЙ СТВОР",lat:"51 25 26",lon:"31 10 44",azimuth:276,decoder:["CW"],windowWidth:8,sweepPeriod:"1.9s",beacons:[{id:"UAV-STOP",label:"ВОЗВРАТ БОРТА",db:-44,declination:"+0.0°",az:276,window:18},{id:"NULL-03",label:"НУЛЕВОЙ ОТКЛИК",db:-49,declination:"+0.3°",az:42,window:52},{id:"DRIFT-03",label:"СНОС КООРДИНАТ",db:-53,declination:"−0.6°",az:338,window:84}]}];state.stationScans=state.stationScans&&typeof state.stationScans==="object"?state.stationScans:{};state.stationSolved=state.stationSolved&&typeof state.stationSolved==="object"?state.stationSolved:{};state.stationConnections=state.stationConnections&&typeof state.stationConnections==="object"?state.stationConnections:{};state.beacons=Array.isArray(state.beacons)?state.beacons:[];radarStations.forEach(station=>{state.stationScans[station.id]=Array.isArray(state.stationScans[station.id])?state.stationScans[station.id]:[]});if(state.radarSolved){state.stationSolved.ps12=true;radarStations[0].beacons.forEach(beacon=>{if(!state.beacons.includes(beacon.id))state.beacons.push(beacon.id)})}if(!state.activeStationId&&state.calibrated){let priorPoint=selectedPoint("manifest");if(priorPoint&&profileKeyForPoint(priorPoint)==="exp"){state.activeStationId="ps12";state.activeStationPointId=priorPoint.id;state.stationConnections.ps12=priorPoint.id}}if(!radarStations.some(station=>station.id===state.activeStationId)){state.activeStationId="";state.activeStationPointId=""}function stationForPoint(point){return point&&radarStations.find(station=>station.lat===point.lat&&station.lon===point.lon)||null}function activeRadarConnection(){let station=radarStations.find(item=>item.id===state.activeStationId),point=state.registeredPoints.find(item=>item.id===state.activeStationPointId);return station&&point&&state.stationConnections[station.id]===point.id?{station,point}:null}function stationIsAvailable(station){if(station.id==="ps12")return true;if(station.id==="ps08")return!!state.radarSolved;if(station.id==="ps03")return!!state.stationSolved.ps08;return false}function stationCaptures(station){return station.id==="ps12"?state.beacons:state.stationScans[station.id]}function getActiveBeacon(){let connection=activeRadarConnection();return connection&&connection.station.beacons.find(item=>item.id===state.selectedBeacon)||null}const radarPointLabel=$("#radarPointSelect").parentElement,hiddenRadarSelector=$("#radarPointSelect");radarPointLabel.innerHTML="";const radarStatus=document.createElement("div");radarStatus.id="radarStationStatus";radarStatus.className="notice tiny";radarPointLabel.append(radarStatus,hiddenRadarSelector);hiddenRadarSelector.hidden=true;hiddenRadarSelector.disabled=true;hiddenRadarSelector.tabIndex=-1;hiddenRadarSelector.setAttribute("aria-hidden","true");const signalGame=document.createElement("div");signalGame.id="signalGame";signalGame.className="signal-game";signalGame.innerHTML='<div class="eyebrow">СНЯТИЕ СИГНАЛА // ТАЙМИНГ ЗАХВАТА</div><p id="signalGameHint" class="tiny muted">ВЫБЕРИТЕ МАЯК, ДОЖДИТЕСЬ ПРОХОДА РАЗВЁРТКИ ЧЕРЕЗ ОКНО И НАЖМИТЕ «СНЯТЬ».</p><div id="signalTrack" class="signal-track" aria-label="Шкала захвата сигнала"><div id="signalWindow" class="signal-window"></div><i id="signalSweep" class="signal-sweep"></i></div><div class="signal-scale"><span>ШУМ</span><span>ОКНО ЗАХВАТА</span><span>НЕСУЩАЯ</span></div><div class="actions"><button id="captureSignal" type="button" disabled>[ СНЯТЬ СИГНАЛ ]</button><span id="signalGameStatus" class="signal-game-status tiny" aria-live="polite">ПРИЁМНИК НЕ НАСТРОЕН</span></div>';$("#beacons").insertAdjacentElement("afterend",signalGame);function stationCaptureCount(station){return stationCaptures(station).filter(id=>station.beacons.some(beacon=>beacon.id===id)).length}function renderRadarProgress(){let connection=activeRadarConnection(),station=connection&&connection.station,host=$("#pelenChain");host.innerHTML="";if(!station){$("#radarStepCapture").classList.add("active");$("#radarStepBearing").classList.remove("active","done");$("#radarStepDecode").classList.remove("active","done");return}let captured=stationCaptures(station),count=stationCaptureCount(station);station.beacons.forEach((beacon,index)=>{let item=document.createElement("div"),done=captured.includes(beacon.id);item.className=done?"done":index===count?"active":"";item.textContent=beacon.id+" // "+(done?"СИГНАЛ СНЯТ":"ОЖИДАНИЕ");host.appendChild(item)});$("#radarStepCapture").classList.toggle("done",count===station.beacons.length);$("#radarStepCapture").classList.toggle("active",count<station.beacons.length);$("#radarStepBearing").classList.toggle("active",count===station.beacons.length&&!state.stationSolved[station.id]);$("#radarStepBearing").classList.toggle("done",!!state.stationSolved[station.id]);$("#radarStepDecode").classList.toggle("active",count===station.beacons.length&&!state.stationSolved[station.id]);$("#radarStepDecode").classList.toggle("done",!!state.stationSolved[station.id])}function renderSignalGame(){let connection=activeRadarConnection(),station=connection&&connection.station,beacon=getActiveBeacon(),captured=station&&beacon&&stationCaptures(station).includes(beacon.id),track=$("#signalTrack"),button=$("#captureSignal");button.disabled=!station||!stationIsAvailable(station)||!beacon||captured;track.style.setProperty("--sweep-period",station?station.sweepPeriod:"3s");$("#signalWindow").style.left=beacon&&station?Math.max(0,Math.min(100-station.windowWidth,beacon.window-station.windowWidth/2))+"%":"0%";$("#signalWindow").style.width=station?station.windowWidth+"%":"0%";if(!station){$("#signalGameHint").textContent="НАСТРОЙТЕ ПРИЁМНУЮ ТОЧКУ В КОНТРОЛЬНОЙ СХЕМЕ.";$("#signalGameStatus").textContent="НЕТ СВЯЗИ // НЕТ СИГНАЛА";return}if(!stationIsAvailable(station)){button.disabled=true;$("#signalGameHint").textContent="ЭТОТ СЕКТОР ЕЩЁ НЕ ОТКРЫТ. СНАЧАЛА ЗАВЕРШИТЕ ПЕЛЕНГАЦИЮ ПРЕДЫДУЩЕЙ СТАНЦИИ.";$("#signalGameStatus").textContent="СЕКТОР ЗАБЛОКИРОВАН";return}if(!beacon){$("#signalGameHint").textContent=station.name+" // ВЫБЕРИТЕ ОДИН ИЗ ТРЁХ СИГНАЛОВ.";$("#signalGameStatus").textContent="ОЖИДАНИЕ ВЫБОРА МАЯКА";return}$("#signalGameHint").textContent=beacon.id+" // "+beacon.label+" // ДОЖДИТЕСЬ, ПОКА РАЗВЁРТКА ВОЙДЁТ В ЗЕЛЁНОЕ ОКНО.";$("#signalGameStatus").textContent=captured?"[ СИГНАЛ УЖЕ СНЯТ ]":"РАЗВЁРТКА ИДЁТ // "+(station.id==="ps12"?"ОКНО 18%":station.id==="ps08"?"ОКНО 12%":"ОКНО 8%")}function renderRadarStation(){let connection=activeRadarConnection(),station=connection&&connection.station;radarStatus.className="notice tiny";if(!station){radarStatus.classList.add("warning");radarStatus.textContent="НЕТ НАСТРОЕННОЙ ТОЧКИ ПРИЁМА // ВЫБЕРИТЕ И СОЕДИНИТЕ СТАНЦИЮ В КОНТРОЛЬНОЙ СХЕМЕ";$("#beacons").innerHTML="";$("#beaconReadout").textContent="ОЖИДАНИЕ // ПРИЁМНИК НЕ ПОДКЛЮЧЁН";$("#radarResult").textContent="СНАЧАЛА УСТАНОВИТЕ СВЯЗЬ В КОНТРОЛЬНОЙ СХЕМЕ";renderSignalGame();renderRadarProgress();drawRadar();return}radarStatus.classList.add("good");radarStatus.textContent="ПРИЁМНИК: "+station.name+" // "+connection.point.lat+" / "+connection.point.lon+" // ИСТОЧНИК: НАСТРОЕННАЯ КОНТРОЛЬНАЯ СХЕМА";if(!stationIsAvailable(station)){radarStatus.className="notice warning tiny";radarStatus.textContent+=" // СЕКТОР ЗАБЛОКИРОВАН";$("#beacons").innerHTML="";renderSignalGame();renderRadarProgress();drawRadar();return}renderBeacons();renderSignalGame();renderRadarProgress();drawRadar()}function chooseStationBeacon(beacon){let connection=activeRadarConnection();if(!connection||!stationIsAvailable(connection.station)){log("ПЕЛЕНГ // НЕТ НАСТРОЕННОЙ СТАНЦИИ");return}state.selectedBeacon=beacon.id;$("#beaconReadout").textContent=beacon.id+" // "+beacon.label+"\nЗАТУХАНИЕ: "+beacon.db+" dB\nМАГНИТНОЕ СКЛОНЕНИЕ: "+beacon.declination+"\nАЗИМУТНЫЙ ОРИЕНТИР: "+beacon.az+"°\nПРИЁМ: "+connection.point.label+" // "+connection.point.lat+" / "+connection.point.lon;renderBeacons();renderSignalGame();drawRadar();tone(680,.08);log("ПЕЛЕНГ // ВЫБРАН МАЯК "+beacon.id)}beaconClick=chooseStationBeacon;renderBeacons=function(){let host=$("#beacons"),connection=activeRadarConnection();host.innerHTML="";if(!connection||!stationIsAvailable(connection.station))return;let station=connection.station,captured=stationCaptures(station);station.beacons.forEach(beacon=>{let button=document.createElement("button"),done=captured.includes(beacon.id);button.type="button";button.className="beacon"+(state.selectedBeacon===beacon.id?" selected":"")+(done?" captured":"");button.setAttribute("aria-pressed",String(state.selectedBeacon===beacon.id));button.innerHTML=beacon.id+'<br><span class="tiny muted">'+beacon.db+" dB · "+beacon.declination+" // "+(done?"СНЯТ":"ОЖИДАЕТ")+"</span>";button.onclick=()=>chooseStationBeacon(beacon);host.appendChild(button)})};drawRadar=function(){let c=ctx("radarPlot");if(!c)return;let w=760,h=350;grid(c,w,h,38);c.strokeStyle="#57442b";c.beginPath();c.moveTo(55,20);c.lineTo(55,h-45);c.lineTo(w-15,h-45);c.stroke();c.fillStyle="#b99b6a";c.font="12px monospace";c.fillText("dB",15,30);c.fillText("АЗИМУТ →",w-110,h-15);[-50,-40,-30,-20,-10,0].forEach((value,index)=>{let y=h-48-index*48;c.fillText(value,15,y+4);c.strokeStyle="rgba(255,183,77,.09)";c.beginPath();c.moveTo(55,y);c.lineTo(w-15,y);c.stroke()});let connection=activeRadarConnection(),station=connection&&connection.station;if(!station){c.fillStyle="#8a765d";c.font="12px monospace";c.fillText("НЕТ СВЯЗИ // НАСТРОЙТЕ КОНТРОЛЬНУЮ СХЕМУ",140,180);return}station.beacons.forEach(beacon=>{let x=55+beacon.az/360*(w-70),y=h-48-(beacon.db+50)/50*(h-70),selected=state.selectedBeacon===beacon.id,scanned=stationCaptures(station).includes(beacon.id);c.fillStyle=scanned?"#4ade80":selected?"#ffb74d":"#ff6b2b";c.shadowColor=c.fillStyle;c.shadowBlur=selected?14:7;c.beginPath();c.arc(x,y,selected?7:5,0,Math.PI*2);c.fill();c.shadowBlur=0;c.fillStyle="#d7bb88";c.fillText(beacon.id,x+8,y-8)})};function finishSignalCapture(){let connection=activeRadarConnection(),station=connection&&connection.station,beacon=getActiveBeacon();if(!station||!stationIsAvailable(station)||!beacon){renderSignalGame();return}if(stationCaptures(station).includes(beacon.id)){renderSignalGame();return}let trackRect=$("#signalTrack").getBoundingClientRect(),sweepRect=$("#signalSweep").getBoundingClientRect(),position=(sweepRect.left+sweepRect.width/2-trackRect.left)/trackRect.width*100,windowLeft=Math.max(0,Math.min(100-station.windowWidth,beacon.window-station.windowWidth/2)),inside=position>=windowLeft&&position<=windowLeft+station.windowWidth;if(!inside){$("#signalGameStatus").textContent="ПРОМАХ // РАЗВЁРТКА "+Math.round(position)+"% // ПОПРОБУЙТЕ ЕЩЁ";log("СИГНАЛ СОРВАН // "+beacon.id+" // ПОВТОРНЫЙ ЗАХВАТ");tone(190,.16,"sawtooth",.025);return}let captures=stationCaptures(station);captures.push(beacon.id);if(station.id==="ps12"&&!state.beacons.includes(beacon.id))state.beacons.push(beacon.id);$("#signalGameStatus").textContent="[ ЗАХВАТ УДЕРЖАН // "+beacon.id+" ]";$("#beaconReadout").textContent+="\n[ СИГНАЛ УДЕРЖАН // ПАКЕТ ДОБАВЛЕН В ПАМЯТЬ ПРИЁМНИКА ]";log("СИГНАЛ СНЯТ // "+station.id.toUpperCase()+" // "+beacon.id);tone(920,.12);save();renderRadarStation()}$("#captureSignal").onclick=finishSignalCapture;$("#verifyPoint").onclick=function(){let point=selectedPoint("manifest"),station=stationForPoint(point),frequency=Number($("#referenceFrequency").value);if(!point||!station||!stationIsAvailable(station)||!Number.isFinite(frequency)||Math.abs(frequency-50)>.02){$("#coordinateResult").className="notice warning tiny";$("#coordinateResult").textContent="СВЯЗЬ НЕ УСТАНОВЛЕНА // НУЖНА ДОСТУПНАЯ ТОЧКА СТАНЦИИ И НЕСУЩАЯ 50.00 Гц";log("ОШИБКА КОНТРОЛЬНОЙ СХЕМЫ // "+(point?point.label:"ТОЧКА НЕ ВЫБРАНА"));tone(180,.3,"sawtooth");return}state.calibrated=true;state.anomalyConfirmed=true;state.activeStationId=station.id;state.activeStationPointId=point.id;state.stationConnections[station.id]=point.id;state.pointSelections.radar=point.id;$("#coordinateResult").className="notice good tiny";$("#coordinateResult").textContent="[ СВЯЗЬ УСТАНОВЛЕНА // "+station.name+" // "+point.lat+" / "+point.lon+" // 50.00 Гц ]";log("КОНТРОЛЬНАЯ СХЕМА // ПРИЁМНИК ПРИВЯЗАН К "+station.name);renderRadarStation();renderStationConnection();drawAll();unlock()};const oldStationRenderer=renderStationConnection;renderStationConnection=function(){oldStationRenderer();let connection=activeRadarConnection();if(!state.calibrated)return;if(!connection){$("#stationConnection").classList.add("hidden");return}$("#stationConnection").classList.remove("hidden");let station=connection.station,rows=$("#stationBeacons").children;$("#stationIdentity").textContent="СВЯЗЬ УСТАНОВЛЕНА // "+station.name+"\n"+connection.point.lat+" / "+connection.point.lon+" // ПРИЁМНИК НАСТРОЕН В КОНТРОЛЬНОЙ СХЕМЕ";$("#stationLore").textContent="СНЯТО СИГНАЛОВ: "+stationCaptureCount(station)+" / "+station.beacons.length+" // "+(station.id==="ps12"?"ВНЕШНИЙ УЗЕЛ // СЛЕДУЮЩАЯ ЦЕЛЬ: ПС-08":"ПОМЕХИ УСИЛЕНЫ // "+(station.id==="ps08"?"СЛЕДУЮЩИЙ УЗЕЛ: ПС-03":"ВНЕШНИЙ РУБЕЖ ПС-03"));station.beacons.forEach((beacon,index)=>{let row=rows[index];if(row){row.querySelector("b").textContent=beacon.id;row.querySelector("span").textContent=beacon.label;row.querySelector("em").textContent=stationCaptures(station).includes(beacon.id)?"[ СИГНАЛ СНЯТ ]":"[ ОЖИДАЕТ ЗАХВАТ ]"}})};const oldDeletePoint=deletePoint;deletePoint=function(id){oldDeletePoint(id);if(!state.registeredPoints.some(point=>point.id===id)&&state.activeStationPointId===id){state.activeStationId="";state.activeStationPointId="";state.pointSelections.radar="";renderRadarStation();renderStationConnection();save()}};$("#decode").onclick=function(){let connection=activeRadarConnection(),station=connection&&connection.station;if(!station||!stationIsAvailable(station)){renderRadarStation();return}let count=stationCaptureCount(station),decoder=$("#decoder").value.trim().toUpperCase(),azimuth=Number($("#azimuth").value);if(count<station.beacons.length||azimuth!==station.azimuth||!station.decoder.includes(decoder)){let missing=station.beacons.filter(beacon=>!stationCaptures(station).includes(beacon.id)).map(beacon=>beacon.id);$("#radarResult").className="notice warning tiny";$("#radarResult").textContent="СВЕДЕНИЕ НЕ ПРИНЯТО // СНЯТО "+count+"/"+station.beacons.length+" // АЗИМУТ "+azimuth+"° // ДЕКОДЕР "+(decoder||"НЕ ВЫБРАН")+(missing.length?" // НУЖНЫ: "+missing.join(", "):"");log("ОШИБКА СВЕДЕНИЯ // "+station.id.toUpperCase());tone(170,.2,"square");return}state.stationSolved[station.id]=true;if(station.id==="ps12"){state.radarSolved=true;state.stationSolved.ps12=true;$("#radarResult").className="notice good tiny";$("#radarResult").textContent="[ПЕЛЕНГА ПС-12 СВЕДЕНА] ПС-08: 51 26 50 / 31 11 03 // ПС-03: 51 25 26 / 31 10 44 // КАНДИДАТ ЦЕЛИ: 51 28 42 / 31 14 18. ВНЕСИТЕ ТОЧКИ В РГП-7.";log("ПЕЛЕНГА ПС-12 // КООРДИНАТЫ СЛЕДУЮЩИХ УЗЛОВ РАСШИФРОВАНЫ")}else if(station.id==="ps08"){$("#radarResult").className="notice good tiny";$("#radarResult").textContent="[ПС-08 СВЕДЕНА] ЭХО ПЕРЕДАНО К ПС-03 // ДОСТУПНА НАСТРОЙКА СЛЕДУЮЩЕЙ СТАНЦИИ В КОНТРОЛЬНОЙ СХЕМЕ";log("ПЕЛЕНГА ПС-08 // ПС-03 ОТКРЫТА")}else{$("#radarResult").className="notice good tiny";$("#radarResult").textContent="[ПС-03 СВЕДЕНА] ВОЗВРАТНЫЙ СИГНАЛ ЗАФИКСИРОВАН // ЦЕПОЧКА ДО КАНДИДАТА ЯДРА ЗАВЕРШЕНА";log("ПЕЛЕНГА ПС-03 // ЦЕПОЧКА ЗАВЕРШЕНА")}tone(990,.2);save();renderRadarStation();renderStationConnection();drawRose();drawRadar();unlock()};$("#azimuth").addEventListener("input",()=>{let connection=activeRadarConnection();if(connection)$("#radarResult").textContent="АЗИМУТНЫЙ КУРС: "+String($("#azimuth").value).padStart(3,"0")+"° // ЭТАЛОН СТАНЦИИ "+String(connection.station.azimuth).padStart(3,"0")+"°"});$("#manifestPointSelect").addEventListener("change",()=>{let point=selectedPoint("manifest"),station=stationForPoint(point),notice=$("#coordinateResult");if(station&&!stationIsAvailable(station)){notice.className="notice warning tiny";notice.textContent=station.name+" // СВЯЗЬ ПОКА ЗАКРЫТА // ЗАВЕРШИТЕ ПЕЛЕНГАЦИЮ ПРЕДЫДУЩЕГО УЗЛА"}else if(station&&state.activeStationPointId!==point.id){notice.className="notice tiny";notice.textContent=station.name+" // НАЖМИТЕ [УСТАНОВИТЬ СВЯЗЬ], ЧТОБЫ ПЕРЕНЕСТИ ПРИЁМНИК"}drawPointMap()});renderRadarStation();renderStationConnection();drawAll();
+const radarStations=[{id:"ps12",name:"ПС-12 // СОСНОВЫЙ ТУПИК",lat:"51 24 12",lon:"31 09 44",azimuth:42,decoder:["CW","HEX"],windowWidth:18,sweepPeriod:"3.2s",beacons:[{id:"EXP-01",label:"КЛЕММА В-2",db:-18,declination:"+2.4°",az:42,window:26},{id:"BUS-12",label:"ОТВЕТ ШИНЫ",db:-25,declination:"+1.1°",az:146,window:53},{id:"RETURN-12",label:"ВОЗВРАТНЫЙ ИМПУЛЬС",db:-33,declination:"−0.8°",az:281,window:78}]},{id:"ps08",name:"ПС-08 // СТАРАЯ ПЕРЕПРАВА",lat:"51 26 50",lon:"31 11 03",azimuth:118,decoder:["HEX"],windowWidth:12,sweepPeriod:"2.6s",beacons:[{id:"ANOM-04",label:"МОСТОВОЙ РЕПЕР",db:-31,declination:"−7.2°",az:118,window:23},{id:"BRIDGE-08",label:"ОТРАЖЕНИЕ ОПОРЫ",db:-38,declination:"−5.4°",az:227,window:51},{id:"ECHO-08",label:"ЗАПАЗДЫВАЮЩЕЕ ЭХО",db:-43,declination:"−2.1°",az:319,window:80}]},{id:"ps03",name:"ПС-03 // СЛЕПОЙ СТВОР",lat:"51 25 26",lon:"31 10 44",azimuth:276,decoder:["CW"],windowWidth:8,sweepPeriod:"1.9s",beacons:[{id:"UAV-STOP",label:"ВОЗВРАТ БОРТА",db:-44,declination:"+0.0°",az:276,window:18},{id:"NULL-03",label:"НУЛЕВОЙ ОТКЛИК",db:-49,declination:"+0.3°",az:42,window:52},{id:"DRIFT-03",label:"СНОС КООРДИНАТ",db:-53,declination:"−0.6°",az:338,window:84}]}];state.stationScans=state.stationScans&&typeof state.stationScans==="object"?state.stationScans:{};state.stationSolved=state.stationSolved&&typeof state.stationSolved==="object"?state.stationSolved:{};state.stationConnections=state.stationConnections&&typeof state.stationConnections==="object"?state.stationConnections:{};state.beacons=Array.isArray(state.beacons)?state.beacons:[];radarStations.forEach(station=>{state.stationScans[station.id]=Array.isArray(state.stationScans[station.id])?state.stationScans[station.id]:[]});if(state.radarSolved){if(state.stationProtocolVersion!==2)state.stationSolved.ps12=true;radarStations[0].beacons.forEach(beacon=>{if(!state.beacons.includes(beacon.id))state.beacons.push(beacon.id)})}if(!state.activeStationId&&state.calibrated){let priorPoint=selectedPoint("manifest");if(priorPoint&&profileKeyForPoint(priorPoint)==="exp"){state.activeStationId="ps12";state.activeStationPointId=priorPoint.id;state.stationConnections.ps12=priorPoint.id}}if(!radarStations.some(station=>station.id===state.activeStationId)){state.activeStationId="";state.activeStationPointId=""}function stationForPoint(point){return point&&radarStations.find(station=>station.lat===point.lat&&station.lon===point.lon)||null}function activeRadarConnection(){let station=radarStations.find(item=>item.id===state.activeStationId),point=state.registeredPoints.find(item=>item.id===state.activeStationPointId);return station&&point&&state.stationConnections[station.id]===point.id?{station,point}:null}function stationIsAvailable(station){if(station.id==="ps12")return true;if(station.id==="ps08")return!!state.radarSolved;if(station.id==="ps03")return!!state.stationSolved.ps08;return false}function stationCaptures(station){return station.id==="ps12"?state.beacons:state.stationScans[station.id]}function getActiveBeacon(){let connection=activeRadarConnection();return connection&&connection.station.beacons.find(item=>item.id===state.selectedBeacon)||null}const radarPointLabel=$("#radarPointSelect").parentElement,hiddenRadarSelector=$("#radarPointSelect");radarPointLabel.innerHTML="";const radarStatus=document.createElement("div");radarStatus.id="radarStationStatus";radarStatus.className="notice tiny";radarPointLabel.append(radarStatus,hiddenRadarSelector);hiddenRadarSelector.hidden=true;hiddenRadarSelector.disabled=true;hiddenRadarSelector.tabIndex=-1;hiddenRadarSelector.setAttribute("aria-hidden","true");const signalGame=document.createElement("div");signalGame.id="signalGame";signalGame.className="signal-game";signalGame.innerHTML='<div class="eyebrow">СНЯТИЕ СИГНАЛА // ТАЙМИНГ ЗАХВАТА</div><p id="signalGameHint" class="tiny muted">ВЫБЕРИТЕ МАЯК, ДОЖДИТЕСЬ ПРОХОДА РАЗВЁРТКИ ЧЕРЕЗ ОКНО И НАЖМИТЕ «СНЯТЬ».</p><div id="signalTrack" class="signal-track" aria-label="Шкала захвата сигнала"><div id="signalWindow" class="signal-window"></div><i id="signalSweep" class="signal-sweep"></i></div><div class="signal-scale"><span>ШУМ</span><span>ОКНО ЗАХВАТА</span><span>НЕСУЩАЯ</span></div><div class="actions"><button id="captureSignal" type="button" disabled>[ СНЯТЬ СИГНАЛ ]</button><span id="signalGameStatus" class="signal-game-status tiny" aria-live="polite">ПРИЁМНИК НЕ НАСТРОЕН</span></div>';$("#beacons").insertAdjacentElement("afterend",signalGame);function stationCaptureCount(station){return stationCaptures(station).filter(id=>station.beacons.some(beacon=>beacon.id===id)).length}function renderRadarProgress(){let connection=activeRadarConnection(),station=connection&&connection.station,host=$("#pelenChain");host.innerHTML="";if(!station){$("#radarStepCapture").classList.add("active");$("#radarStepBearing").classList.remove("active","done");$("#radarStepDecode").classList.remove("active","done");return}let captured=stationCaptures(station),count=stationCaptureCount(station);station.beacons.forEach((beacon,index)=>{let item=document.createElement("div"),done=captured.includes(beacon.id);item.className=done?"done":index===count?"active":"";item.textContent=beacon.id+" // "+(done?"СИГНАЛ СНЯТ":"ОЖИДАНИЕ");host.appendChild(item)});$("#radarStepCapture").classList.toggle("done",count===station.beacons.length);$("#radarStepCapture").classList.toggle("active",count<station.beacons.length);$("#radarStepBearing").classList.toggle("active",count===station.beacons.length&&!state.stationSolved[station.id]);$("#radarStepBearing").classList.toggle("done",!!state.stationSolved[station.id]);$("#radarStepDecode").classList.toggle("active",count===station.beacons.length&&!state.stationSolved[station.id]);$("#radarStepDecode").classList.toggle("done",!!state.stationSolved[station.id])}function renderSignalGame(){let connection=activeRadarConnection(),station=connection&&connection.station,beacon=getActiveBeacon(),captured=station&&beacon&&stationCaptures(station).includes(beacon.id),track=$("#signalTrack"),button=$("#captureSignal");button.disabled=!station||!stationIsAvailable(station)||!beacon||captured;track.style.setProperty("--sweep-period",station?station.sweepPeriod:"3s");$("#signalWindow").style.left=beacon&&station?Math.max(0,Math.min(100-station.windowWidth,beacon.window-station.windowWidth/2))+"%":"0%";$("#signalWindow").style.width=station?station.windowWidth+"%":"0%";if(!station){$("#signalGameHint").textContent="НАСТРОЙТЕ ПРИЁМНУЮ ТОЧКУ В КОНТРОЛЬНОЙ СХЕМЕ.";$("#signalGameStatus").textContent="НЕТ СВЯЗИ // НЕТ СИГНАЛА";return}if(!stationIsAvailable(station)){button.disabled=true;$("#signalGameHint").textContent="ЭТОТ СЕКТОР ЕЩЁ НЕ ОТКРЫТ. СНАЧАЛА ЗАВЕРШИТЕ ПЕЛЕНГАЦИЮ ПРЕДЫДУЩЕЙ СТАНЦИИ.";$("#signalGameStatus").textContent="СЕКТОР ЗАБЛОКИРОВАН";return}if(!beacon){$("#signalGameHint").textContent=station.name+" // ВЫБЕРИТЕ ОДИН ИЗ ТРЁХ СИГНАЛОВ.";$("#signalGameStatus").textContent="ОЖИДАНИЕ ВЫБОРА МАЯКА";return}$("#signalGameHint").textContent=beacon.id+" // "+beacon.label+" // ДОЖДИТЕСЬ, ПОКА РАЗВЁРТКА ВОЙДЁТ В ЗЕЛЁНОЕ ОКНО.";$("#signalGameStatus").textContent=captured?"[ СИГНАЛ УЖЕ СНЯТ ]":"РАЗВЁРТКА ИДЁТ // "+(station.id==="ps12"?"ОКНО 18%":station.id==="ps08"?"ОКНО 12%":"ОКНО 8%")}function renderRadarStation(){let connection=activeRadarConnection(),station=connection&&connection.station;radarStatus.className="notice tiny";if(!station){radarStatus.classList.add("warning");radarStatus.textContent="НЕТ НАСТРОЕННОЙ ТОЧКИ ПРИЁМА // ВЫБЕРИТЕ И СОЕДИНИТЕ СТАНЦИЮ В КОНТРОЛЬНОЙ СХЕМЕ";$("#beacons").innerHTML="";$("#beaconReadout").textContent="ОЖИДАНИЕ // ПРИЁМНИК НЕ ПОДКЛЮЧЁН";$("#radarResult").textContent="СНАЧАЛА УСТАНОВИТЕ СВЯЗЬ В КОНТРОЛЬНОЙ СХЕМЕ";renderSignalGame();renderRadarProgress();drawRadar();return}radarStatus.classList.add("good");radarStatus.textContent="ПРИЁМНИК: "+station.name+" // "+connection.point.lat+" / "+connection.point.lon+" // ИСТОЧНИК: НАСТРОЕННАЯ КОНТРОЛЬНАЯ СХЕМА";if(!stationIsAvailable(station)){radarStatus.className="notice warning tiny";radarStatus.textContent+=" // СЕКТОР ЗАБЛОКИРОВАН";$("#beacons").innerHTML="";renderSignalGame();renderRadarProgress();drawRadar();return}renderBeacons();renderSignalGame();renderRadarProgress();drawRadar()}function chooseStationBeacon(beacon){let connection=activeRadarConnection();if(!connection||!stationIsAvailable(connection.station)){log("ПЕЛЕНГ // НЕТ НАСТРОЕННОЙ СТАНЦИИ");return}state.selectedBeacon=beacon.id;$("#beaconReadout").textContent=beacon.id+" // "+beacon.label+"\nЗАТУХАНИЕ: "+beacon.db+" dB\nМАГНИТНОЕ СКЛОНЕНИЕ: "+beacon.declination+"\nАЗИМУТНЫЙ ОРИЕНТИР: "+beacon.az+"°\nПРИЁМ: "+connection.point.label+" // "+connection.point.lat+" / "+connection.point.lon;renderBeacons();renderSignalGame();drawRadar();tone(680,.08);log("ПЕЛЕНГ // ВЫБРАН МАЯК "+beacon.id)}beaconClick=chooseStationBeacon;renderBeacons=function(){let host=$("#beacons"),connection=activeRadarConnection();host.innerHTML="";if(!connection||!stationIsAvailable(connection.station))return;let station=connection.station,captured=stationCaptures(station);station.beacons.forEach(beacon=>{let button=document.createElement("button"),done=captured.includes(beacon.id);button.type="button";button.className="beacon"+(state.selectedBeacon===beacon.id?" selected":"")+(done?" captured":"");button.setAttribute("aria-pressed",String(state.selectedBeacon===beacon.id));button.innerHTML=beacon.id+'<br><span class="tiny muted">'+beacon.db+" dB · "+beacon.declination+" // "+(done?"СНЯТ":"ОЖИДАЕТ")+"</span>";button.onclick=()=>chooseStationBeacon(beacon);host.appendChild(button)})};drawRadar=function(){let c=ctx("radarPlot");if(!c)return;let w=760,h=350;grid(c,w,h,38);c.strokeStyle="#57442b";c.beginPath();c.moveTo(55,20);c.lineTo(55,h-45);c.lineTo(w-15,h-45);c.stroke();c.fillStyle="#b99b6a";c.font="12px monospace";c.fillText("dB",15,30);c.fillText("АЗИМУТ →",w-110,h-15);[-50,-40,-30,-20,-10,0].forEach((value,index)=>{let y=h-48-index*48;c.fillText(value,15,y+4);c.strokeStyle="rgba(255,183,77,.09)";c.beginPath();c.moveTo(55,y);c.lineTo(w-15,y);c.stroke()});let connection=activeRadarConnection(),station=connection&&connection.station;if(!station){c.fillStyle="#8a765d";c.font="12px monospace";c.fillText("НЕТ СВЯЗИ // НАСТРОЙТЕ КОНТРОЛЬНУЮ СХЕМУ",140,180);return}station.beacons.forEach(beacon=>{let x=55+beacon.az/360*(w-70),y=h-48-(beacon.db+50)/50*(h-70),selected=state.selectedBeacon===beacon.id,scanned=stationCaptures(station).includes(beacon.id);c.fillStyle=scanned?"#4ade80":selected?"#ffb74d":"#ff6b2b";c.shadowColor=c.fillStyle;c.shadowBlur=selected?14:7;c.beginPath();c.arc(x,y,selected?7:5,0,Math.PI*2);c.fill();c.shadowBlur=0;c.fillStyle="#d7bb88";c.fillText(beacon.id,x+8,y-8)})};function finishSignalCapture(){let connection=activeRadarConnection(),station=connection&&connection.station,beacon=getActiveBeacon();if(!station||!stationIsAvailable(station)||!beacon){renderSignalGame();return}if(stationCaptures(station).includes(beacon.id)){renderSignalGame();return}let trackRect=$("#signalTrack").getBoundingClientRect(),sweepRect=$("#signalSweep").getBoundingClientRect(),position=(sweepRect.left+sweepRect.width/2-trackRect.left)/trackRect.width*100,windowLeft=Math.max(0,Math.min(100-station.windowWidth,beacon.window-station.windowWidth/2)),inside=position>=windowLeft&&position<=windowLeft+station.windowWidth;if(!inside){$("#signalGameStatus").textContent="ПРОМАХ // РАЗВЁРТКА "+Math.round(position)+"% // ПОПРОБУЙТЕ ЕЩЁ";log("СИГНАЛ СОРВАН // "+beacon.id+" // ПОВТОРНЫЙ ЗАХВАТ");tone(190,.16,"sawtooth",.025);return}let captures=stationCaptures(station);captures.push(beacon.id);if(station.id==="ps12"&&!state.beacons.includes(beacon.id))state.beacons.push(beacon.id);$("#signalGameStatus").textContent="[ ЗАХВАТ УДЕРЖАН // "+beacon.id+" ]";$("#beaconReadout").textContent+="\n[ СИГНАЛ УДЕРЖАН // ПАКЕТ ДОБАВЛЕН В ПАМЯТЬ ПРИЁМНИКА ]";log("СИГНАЛ СНЯТ // "+station.id.toUpperCase()+" // "+beacon.id);tone(920,.12);save();renderRadarStation()}$("#captureSignal").onclick=finishSignalCapture;$("#verifyPoint").onclick=function(){let point=selectedPoint("manifest"),station=stationForPoint(point),frequency=Number($("#referenceFrequency").value);if(!point||!station||!stationIsAvailable(station)||!Number.isFinite(frequency)||Math.abs(frequency-50)>.02){$("#coordinateResult").className="notice warning tiny";$("#coordinateResult").textContent="СВЯЗЬ НЕ УСТАНОВЛЕНА // НУЖНА ДОСТУПНАЯ ТОЧКА СТАНЦИИ И НЕСУЩАЯ 50.00 Гц";log("ОШИБКА КОНТРОЛЬНОЙ СХЕМЫ // "+(point?point.label:"ТОЧКА НЕ ВЫБРАНА"));tone(180,.3,"sawtooth");return}state.calibrated=true;state.anomalyConfirmed=true;state.activeStationId=station.id;state.activeStationPointId=point.id;state.stationConnections[station.id]=point.id;state.pointSelections.radar=point.id;$("#coordinateResult").className="notice good tiny";$("#coordinateResult").textContent="[ СВЯЗЬ УСТАНОВЛЕНА // "+station.name+" // "+point.lat+" / "+point.lon+" // 50.00 Гц ]";log("КОНТРОЛЬНАЯ СХЕМА // ПРИЁМНИК ПРИВЯЗАН К "+station.name);renderRadarStation();renderStationConnection();drawAll();unlock()};const oldStationRenderer=renderStationConnection;renderStationConnection=function(){oldStationRenderer();let connection=activeRadarConnection();if(!state.calibrated)return;if(!connection){$("#stationConnection").classList.add("hidden");return}$("#stationConnection").classList.remove("hidden");let station=connection.station,rows=$("#stationBeacons").children;$("#stationIdentity").textContent="СВЯЗЬ УСТАНОВЛЕНА // "+station.name+"\n"+connection.point.lat+" / "+connection.point.lon+" // ПРИЁМНИК НАСТРОЕН В КОНТРОЛЬНОЙ СХЕМЕ";$("#stationLore").textContent="СНЯТО СИГНАЛОВ: "+stationCaptureCount(station)+" / "+station.beacons.length+" // "+(station.id==="ps12"?"ВНЕШНИЙ УЗЕЛ // СЛЕДУЮЩАЯ ЦЕЛЬ: ПС-08":"ПОМЕХИ УСИЛЕНЫ // "+(station.id==="ps08"?"СЛЕДУЮЩИЙ УЗЕЛ: ПС-03":"ВНЕШНИЙ РУБЕЖ ПС-03"));station.beacons.forEach((beacon,index)=>{let row=rows[index];if(row){row.querySelector("b").textContent=beacon.id;row.querySelector("span").textContent=beacon.label;row.querySelector("em").textContent=stationCaptures(station).includes(beacon.id)?"[ СИГНАЛ СНЯТ ]":"[ ОЖИДАЕТ ЗАХВАТ ]"}})};const oldDeletePoint=deletePoint;deletePoint=function(id){oldDeletePoint(id);if(!state.registeredPoints.some(point=>point.id===id)&&state.activeStationPointId===id){state.activeStationId="";state.activeStationPointId="";state.pointSelections.radar="";renderRadarStation();renderStationConnection();save()}};$("#decode").onclick=function(){let connection=activeRadarConnection(),station=connection&&connection.station;if(!station||!stationIsAvailable(station)){renderRadarStation();return}let count=stationCaptureCount(station),decoder=$("#decoder").value.trim().toUpperCase(),azimuth=Number($("#azimuth").value);if(count<station.beacons.length||azimuth!==station.azimuth||!station.decoder.includes(decoder)){let missing=station.beacons.filter(beacon=>!stationCaptures(station).includes(beacon.id)).map(beacon=>beacon.id);$("#radarResult").className="notice warning tiny";$("#radarResult").textContent="СВЕДЕНИЕ НЕ ПРИНЯТО // СНЯТО "+count+"/"+station.beacons.length+" // АЗИМУТ "+azimuth+"° // ДЕКОДЕР "+(decoder||"НЕ ВЫБРАН")+(missing.length?" // НУЖНЫ: "+missing.join(", "):"");log("ОШИБКА СВЕДЕНИЯ // "+station.id.toUpperCase());tone(170,.2,"square");return}state.stationSolved[station.id]=true;if(station.id==="ps12"){state.radarSolved=true;state.stationSolved.ps12=true;$("#radarResult").className="notice good tiny";$("#radarResult").textContent="[ПЕЛЕНГА ПС-12 СВЕДЕНА] ПС-08: 51 26 50 / 31 11 03 // ПС-03: 51 25 26 / 31 10 44 // КАНДИДАТ ЦЕЛИ: 51 28 42 / 31 14 18. ВНЕСИТЕ ТОЧКИ В РГП-7.";log("ПЕЛЕНГА ПС-12 // КООРДИНАТЫ СЛЕДУЮЩИХ УЗЛОВ РАСШИФРОВАНЫ")}else if(station.id==="ps08"){$("#radarResult").className="notice good tiny";$("#radarResult").textContent="[ПС-08 СВЕДЕНА] ЭХО ПЕРЕДАНО К ПС-03 // ДОСТУПНА НАСТРОЙКА СЛЕДУЮЩЕЙ СТАНЦИИ В КОНТРОЛЬНОЙ СХЕМЕ";log("ПЕЛЕНГА ПС-08 // ПС-03 ОТКРЫТА")}else{$("#radarResult").className="notice good tiny";$("#radarResult").textContent="[ПС-03 СВЕДЕНА] ВОЗВРАТНЫЙ СИГНАЛ ЗАФИКСИРОВАН // ЦЕПОЧКА ДО КАНДИДАТА ЯДРА ЗАВЕРШЕНА";log("ПЕЛЕНГА ПС-03 // ЦЕПОЧКА ЗАВЕРШЕНА")}tone(990,.2);save();renderRadarStation();renderStationConnection();drawRose();drawRadar();unlock()};$("#azimuth").addEventListener("input",()=>{let connection=activeRadarConnection();if(connection)$("#radarResult").textContent="АЗИМУТНЫЙ КУРС: "+String($("#azimuth").value).padStart(3,"0")+"° // ЭТАЛОН СТАНЦИИ "+String(connection.station.azimuth).padStart(3,"0")+"°"});$("#manifestPointSelect").addEventListener("change",()=>{let point=selectedPoint("manifest"),station=stationForPoint(point),notice=$("#coordinateResult");if(station&&!stationIsAvailable(station)){notice.className="notice warning tiny";notice.textContent=station.name+" // СВЯЗЬ ПОКА ЗАКРЫТА // ЗАВЕРШИТЕ ПЕЛЕНГАЦИЮ ПРЕДЫДУЩЕГО УЗЛА"}else if(station&&state.activeStationPointId!==point.id){notice.className="notice tiny";notice.textContent=station.name+" // НАЖМИТЕ [УСТАНОВИТЬ СВЯЗЬ], ЧТОБЫ ПЕРЕНЕСТИ ПРИЁМНИК"}drawPointMap()});renderRadarStation();renderStationConnection();drawAll();
 let interferenceTimer=null;const interferenceGlyphs="░▒▓█╳╬╫╪╩╦╠╣┼┤├┴┬┌┐└┘?#%&/\\|";function interferenceText(){let rows=[];for(let row=0;row<4;row++){let line="";for(let col=0;col<34;col++)line+=interferenceGlyphs[Math.floor(Math.random()*interferenceGlyphs.length)];rows.push(line)}return rows.join("\n")}function stopInterference(){if(interferenceTimer!==null){clearInterval(interferenceTimer);interferenceTimer=null}}function showBeaconReadout(beacon){let connection=activeRadarConnection();if(!connection||!beacon){stopInterference();$("#beaconReadout").className="mono-box";return}let captured=stationCaptures(connection.station).includes(beacon.id);if(!captured){$("#beaconReadout").className="mono-box interference-box";$("#beaconReadout").textContent=interferenceText();drawRadar();if(interferenceTimer===null)interferenceTimer=setInterval(()=>{let currentConnection=activeRadarConnection(),currentBeacon=getActiveBeacon();if(!currentConnection||!currentBeacon||stationCaptures(currentConnection.station).includes(currentBeacon.id)){stopInterference();if(currentBeacon)showBeaconReadout(currentBeacon);return}if(document.hidden||!$("#radar").classList.contains("active"))return;$("#beaconReadout").textContent=interferenceText();drawRadar()},55);return}stopInterference();$("#beaconReadout").className="mono-box";$("#beaconReadout").textContent=beacon.id+" // "+beacon.label+"\nЗАТУХАНИЕ: "+beacon.db+" dB\nМАГНИТНОЕ СКЛОНЕНИЕ: "+beacon.declination+"\nАЗИМУТНЫЙ ОРИЕНТИР: "+beacon.az+"°\nПРИЁМ: "+connection.point.label+" // "+connection.point.lat+" / "+connection.point.lon}const originalStationBeaconChoose=chooseStationBeacon;chooseStationBeacon=function(beacon){let connection=activeRadarConnection();if(!connection||!connection.station.beacons.some(item=>item.id===beacon.id))return;originalStationBeaconChoose(beacon);showBeaconReadout(beacon)};beaconClick=chooseStationBeacon;renderBeacons=function(){let host=$("#beacons"),connection=activeRadarConnection();host.innerHTML="";if(!connection||!stationIsAvailable(connection.station))return;let station=connection.station,captured=stationCaptures(station);station.beacons.forEach(beacon=>{let button=document.createElement("button"),done=captured.includes(beacon.id);button.type="button";button.className="beacon"+(state.selectedBeacon===beacon.id?" selected":"")+(done?" captured":"");button.setAttribute("aria-pressed",String(state.selectedBeacon===beacon.id));button.innerHTML=beacon.id+'<br><span class="tiny muted">'+(done?beacon.db+" dB · "+beacon.declination:"ПОТОК ЗАШУМЛЁН // СНЯТЬ СИГНАЛ")+"</span>";button.onclick=()=>chooseStationBeacon(beacon);host.appendChild(button)})};drawRadar=function(){let c=ctx("radarPlot");if(!c)return;let w=760,h=350;grid(c,w,h,38);c.strokeStyle="#57442b";c.beginPath();c.moveTo(55,20);c.lineTo(55,h-45);c.lineTo(w-15,h-45);c.stroke();c.fillStyle="#b99b6a";c.font="12px monospace";c.fillText("dB",15,30);c.fillText("АЗИМУТ →",w-110,h-15);[-50,-40,-30,-20,-10,0].forEach((value,index)=>{let y=h-48-index*48;c.fillText(value,15,y+4);c.strokeStyle="rgba(255,183,77,.09)";c.beginPath();c.moveTo(55,y);c.lineTo(w-15,y);c.stroke()});let connection=activeRadarConnection(),station=connection&&connection.station;if(!station){c.fillStyle="#8a765d";c.font="12px monospace";c.fillText("НЕТ СВЯЗИ // НАСТРОЙТЕ КОНТРОЛЬНУЮ СХЕМУ",140,180);return}let captured=stationCaptures(station);station.beacons.forEach(beacon=>{if(!captured.includes(beacon.id))return;let x=55+beacon.az/360*(w-70),y=h-48-(beacon.db+50)/50*(h-70),selected=state.selectedBeacon===beacon.id;c.fillStyle=selected?"#4ade80":"#ffb74d";c.shadowColor=c.fillStyle;c.shadowBlur=selected?14:7;c.beginPath();c.arc(x,y,selected?7:5,0,Math.PI*2);c.fill();c.shadowBlur=0;c.fillStyle="#d7bb88";c.fillText(beacon.id,x+8,y-8)})};const originalRadarStationRender=renderRadarStation;renderRadarStation=function(){stopInterference();originalRadarStationRender();let connection=activeRadarConnection(),beacon=getActiveBeacon();if(connection&&beacon)showBeaconReadout(beacon);else if(connection){$("#beaconReadout").className="mono-box";$("#beaconReadout").textContent="ВЫБЕРИТЕ МАЯК // СИГНАЛЫ СТАНЦИИ ПОКА НЕ СНЯТЫ"}};canvas("radarPlot").addEventListener("click",event=>{event.stopImmediatePropagation();let connection=activeRadarConnection();if(!connection)return;let captured=connection.station.beacons.filter(beacon=>stationCaptures(connection.station).includes(beacon.id));if(!captured.length){$("#radarResult").textContent="ГРАФИК ЗАШУМЛЁН // ВЫБЕРИТЕ СИГНАЛ В СПИСКЕ И СНИМИТЕ ЕГО";return}let rect=canvas("radarPlot").getBoundingClientRect(),x=(event.clientX-rect.left)/rect.width*760,az=(x-55)/(760-70)*360,beacon=captured.reduce((nearest,item)=>Math.abs(item.az-az)<Math.abs(nearest.az-az)?item:nearest,captured[0]);chooseStationBeacon(beacon)},true);const originalShowTab=showTab;showTab=function(id){originalShowTab(id);if(id==="radar")renderRadarStation();else stopInterference()};renderRadarStation();
+const protocolText={
+ clueNeeded:"ОЖИДАНИЕ",
+ needDecode:"\u0421\u041d\u0410\u0427\u0410\u041b\u0410 \u0421\u0412\u0415\u0414\u0418\u0422\u0415 \u041f\u0415\u041b\u0415\u041d\u0413 \u042d\u0422\u041e\u0419 \u0421\u0422\u0410\u041d\u0426\u0418\u0418.",
+ check:"[ \u041f\u0420\u041e\u0412\u0415\u0420\u0418\u0422\u042c \u041f\u0420\u041e\u0422\u041e\u041a\u041e\u041b ]",
+ wrong:"\u041d\u0415\u0421\u041e\u0412\u041f\u0410\u0414\u0415\u041d\u0418\u0415 // \u0421\u0412\u0415\u0420\u042c\u0422\u0415\u0421\u042c \u0421 \u0410\u0420\u0425\u0418\u0412\u041d\u041e\u0419 \u0417\u0410\u041f\u0418\u0421\u042c; \u041f\u0420\u041e\u0413\u0420\u0415\u0421\u0421 \u0421\u041e\u0425\u0420\u0410\u041d\u0401\u041d.",
+ repaired:"\u0420\u0415\u041c\u041e\u041d\u0422 \u0417\u0410\u0412\u0415\u0420\u0428\u0401\u041d // \u0422\u0415\u041f\u0415\u0420\u042c \u041f\u041e\u0414\u0422\u0412\u0415\u0420\u0414\u0418\u0422\u0415 \u0421\u0412\u042f\u0417\u042c.",
+ confirm:"[ \u041f\u041e\u0414\u0422\u0412\u0415\u0420\u0414\u0418\u0422\u042c \u0421\u0412\u042f\u0417\u042c ]",
+ confirmed:"\u0421\u0422\u0410\u041d\u0426\u0418\u042f \u041e\u0422\u0420\u0415\u041c\u041e\u041d\u0422\u0418\u0420\u041e\u0412\u0410\u041d\u0410 \u0418 \u041f\u0420\u0418\u0412\u042f\u0417\u041a\u0410 \u041f\u041e\u0414\u0422\u0412\u0415\u0420\u0416\u0414\u0415\u041d\u0410.",
+ verified:"[ \u041f\u0420\u041e\u0422\u041e\u041a\u041e\u041b \u0417\u0410\u0412\u0415\u0420\u0428\u0401\u041d ]"
+};
+state.stationSolved=state.stationSolved&&typeof state.stationSolved==="object"?state.stationSolved:{};
+state.stationDecoded=state.stationDecoded&&typeof state.stationDecoded==="object"?state.stationDecoded:{};
+state.stationRepairSolved=state.stationRepairSolved&&typeof state.stationRepairSolved==="object"?state.stationRepairSolved:{};
+if(state.stationProtocolVersion===2){if(state.stationDecoded.ps12&&!state.stationRepairSolved.ps12)state.stationSolved.ps12=false}
+else{["ps12","ps08","ps03"].forEach(id=>{if(state.stationSolved[id]){state.stationDecoded[id]=true;state.stationRepairSolved[id]=true}});if(state.radarSolved){state.stationSolved.ps12=true;state.stationDecoded.ps12=true;state.stationRepairSolved.ps12=true}state.stationProtocolVersion=2}
+const stationProtocolDefinitions={ps12:{clue:"calibration",mode:"sequence",answer:["EXP-01","BUS-12","RETURN-12"]},ps08:{clue:"anom",mode:"compass",answer:["7.2","NE"]},ps03:{clue:"radar",mode:"sequence",answer:["NULL-03","DRIFT-03","UAV-STOP"]}};
+const protocolCalibration=archiveRecords.find(record=>record.id==="calibration");
+const protocolAnom=archiveRecords.find(record=>record.id==="anom");
+const protocolRadar=archiveRecords.find(record=>record.id==="radar");
+protocolCalibration.content.push("\u041f\u043e\u0440\u044f\u0434\u043e\u043a \u0432\u043e\u0441\u0441\u0442\u0430\u043d\u043e\u0432\u043b\u0435\u043d\u0438\u044f: \u043a\u043b\u0435\u043c\u043c\u0430 \u0412-2 \u2192 \u0448\u0438\u043d\u0430 BUS-12 \u2192 \u0432\u043e\u0437\u0432\u0440\u0430\u0442\u043d\u044b\u0439 \u0438\u043c\u043f\u0443\u043b\u044c\u0441 RETURN-12.");
+protocolAnom.content.push("\u0421\u043a\u043b\u043e\u043d\u0435\u043d\u0438\u0435 \u043c\u043e\u0441\u0442\u0430: \u22127.2\u00b0. \u0414\u043b\u044f \u043a\u043e\u0440\u0440\u0435\u043a\u0446\u0438\u0438 \u0432\u043d\u0435\u0441\u0438\u0442\u0435 +7.2\u00b0 \u0438 \u043d\u0430\u043f\u0440\u0430\u0432\u043b\u0435\u043d\u0438\u0435 \u0421\u0412.");
+protocolAnom.content.push("\u0421\u0445\u0435\u043c\u0430 \u043b\u0438\u043d\u0438\u0438 \u043f\u0435\u0440\u0435\u043f\u0440\u0430\u0432\u044b: \u043e\u0442 \u043a\u043e\u043d\u0442\u0440\u043e\u043b\u044c\u043d\u043e\u0433\u043e \u043c\u0430\u044f\u043a\u0430 ANOM-04 \u0441\u0438\u0433\u043d\u0430\u043b \u0438\u0434\u0451\u0442 \u043a \u043e\u043f\u043e\u0440\u0435 BRIDGE-08, \u0437\u0430\u0442\u0435\u043c \u043a \u0434\u0430\u043b\u044c\u043d\u043e\u043c\u0443 \u043e\u0442\u043a\u043b\u0438\u043a\u0443 ECHO-08.");
+protocolAnom.content.push("\u041a\u043e\u043d\u0442\u0440\u043e\u043b\u044c\u043d\u043e\u0435 \u043f\u0440\u043e\u0441\u043b\u0443\u0448\u0438\u0432\u0430\u043d\u0438\u0435 \u0437\u0430\u0444\u0438\u043a\u0441\u0438\u0440\u043e\u0432\u0430\u043b\u043e \u0434\u0432\u0430 \u043f\u043e\u0432\u0442\u043e\u0440\u043d\u044b\u0445 \u043e\u0442\u0440\u0430\u0436\u0435\u043d\u0438\u044f \u043f\u043e\u0441\u043b\u0435 \u043f\u0435\u0440\u0432\u0438\u0447\u043d\u043e\u0433\u043e \u0438\u043c\u043f\u0443\u043b\u044c\u0441\u0430.");
+protocolRadar.summary="Пеленгация передала привязку ПС-03; дальний отклик пока не имеет координатного решения.";
+protocolRadar.content=["02:17:09 — отметка 51 25 26 / 31 10 44 совпала с предыдущей, хотя аппарат продолжал движение.","02:17:31 — координата осталась 51 25 26 / 31 10 44; высота по барометру пошла вниз, хотя рельеф не менялся.","02:17:46 — команда на разворот не поступала. Аппарат отвернул от дуги; новая отметка 51 25 27 / 31 10 45. На обратном канале зарегистрирован импульс UAV-STOP: −44 dB, склонение 0.0°.","Сопоставление EXP-01 и ANOM-04 выделило рубеж ПС-03, но числовая привязка повреждена. Три азимутных ориентира требуют отдельного сведения.","Дальний отклик уходит дальше, но его координаты пока не вычислены. Сначала восстановите ПС-03 и снимите NULL-03, DRIFT-03 и UAV-STOP."];
+protocolAnom.available=()=>!!state.stationSolved.ps12;
+protocolRadar.available=()=>!!state.stationSolved.ps08;
+profiles.anom.available=()=>!!state.stationSolved.ps12||state.registeredPoints.some(point=>profileKeyForPoint(point)==="anom");
+profiles.core.available=()=>!!state.stationSolved.ps03||!!state.syncSolved.core;
+renderArchive();
+stationIsAvailable=function(station){if(station.id==="ps12")return true;if(station.id==="ps08")return!!state.stationSolved.ps12;if(station.id==="ps03")return!!state.stationSolved.ps08;return false};
+function renderStationProtocol(connection){
+ let host=$("#stationProtocol");if(!host){host=document.createElement("div");host.id="stationProtocol";host.className="panel";host.style.marginTop="12px";$("#stationConnection").appendChild(host)}
+ host.innerHTML="";let station=connection.station,definition=stationProtocolDefinitions[station.id],heading=document.createElement("div");heading.className="eyebrow";heading.textContent=station.name+" // "+$("#stationConnection h3").textContent;host.appendChild(heading);
+ let status=document.createElement("p");status.className="tiny muted";host.appendChild(status);
+ if(state.stationSolved[station.id]){status.className="notice good tiny";status.textContent=protocolText.confirmed;let done=document.createElement("p");done.className="tiny";done.textContent=protocolText.verified;host.appendChild(done);return}
+ if(!state.stationDecoded[station.id]){status.textContent=protocolText.needDecode+" // "+stationCaptureCount(station)+"/"+station.beacons.length;return}
+ if(!state.archiveRead.includes(definition.clue)){status.textContent="ОЖИДАНИЕ";return}
+ if(!state.stationRepairSolved[station.id]){
+  let fields=document.createElement("div");fields.style.display="grid";fields.style.gridTemplateColumns="repeat(auto-fit,minmax(135px,1fr))";fields.style.gap="8px";host.appendChild(fields);let controls=[];
+  function addSelect(label,options){let wrap=document.createElement("label");wrap.className="tiny";wrap.textContent=label;let select=document.createElement("select");select.style.display="block";select.style.width="100%";let placeholder=document.createElement("option");placeholder.value="";placeholder.textContent="--";select.appendChild(placeholder);options.forEach(option=>{let item=document.createElement("option");item.value=option.value;item.textContent=option.label;select.appendChild(item)});wrap.appendChild(select);fields.appendChild(wrap);controls.push(select)}
+  if(definition.mode==="sequence"){for(let i=0;i<3;i++){let options=station.beacons.map(beacon=>({value:beacon.id,label:beacon.id+" // "+beacon.label}));addSelect(["I","II","III"][i]+" // "+(i+1),options)}}
+  else{addSelect("\u041f\u041e\u041f\u0420\u0410\u0412\u041a\u0410",[{value:"-7.2",label:"-7.2\u00b0"},{value:"0",label:"0\u00b0"},{value:"7.2",label:"+7.2\u00b0"}]);addSelect("\u041a\u0423\u0420\u0421",[{value:"N",label:"\u0421\u0415\u0412\u0415\u0420"},{value:"E",label:"\u0412\u041e\u0421\u0422\u041e\u041a"},{value:"NE",label:"\u0421\u0415\u0412\u0415\u0420\u041e-\u0412\u041e\u0421\u0422\u041e\u041a"}])}
+  let result=document.createElement("div");result.className="notice tiny hidden";host.appendChild(result);let check=document.createElement("button");check.type="button";check.textContent=protocolText.check;check.onclick=()=>{let values=controls.map(control=>control.value),correct=values.length===definition.answer.length&&values.every((value,index)=>value===definition.answer[index]);result.classList.remove("hidden");if(!correct){result.className="notice warning tiny";result.textContent=protocolText.wrong;log("\u041f\u0420\u041e\u0422\u041e\u041a\u041e\u041b // \u041e\u0428\u0418\u0411\u041a\u0410 \u0423\u0417\u041b\u0410 "+station.id.toUpperCase());return}state.stationRepairSolved[station.id]=true;result.className="notice good tiny";result.textContent=protocolText.repaired;log("\u0420\u0415\u041c\u041e\u041d\u0422 \u0423\u0417\u041b\u0410 // "+station.id.toUpperCase());save();renderStationConnection()};host.appendChild(check);return
+ }
+ status.className="notice good tiny";status.textContent=protocolText.repaired;let confirm=document.createElement("button");confirm.type="button";confirm.textContent=protocolText.confirm;confirm.onclick=()=>{let current=activeRadarConnection();if(!current||current.station.id!==station.id||!state.stationRepairSolved[station.id]||!state.archiveRead.includes(definition.clue)){renderStationConnection();return}state.stationSolved[station.id]=true;if(station.id==="ps12"){state.radarSolved=true;$("#radarResult").className="notice good tiny";$("#radarResult").textContent="[\u041f\u0421-12 \u041f\u041e\u0414\u0422\u0412\u0415\u0420\u0416\u0414\u0415\u041d\u0410] // \u0414\u041e\u0421\u0422\u0423\u041f\u041d\u0410 \u041f\u0421-08"}else if(station.id==="ps08"){$("#radarResult").className="notice good tiny";$("#radarResult").textContent="[\u041f\u0421-08 \u041f\u041e\u0414\u0422\u0412\u0415\u0420\u0416\u0414\u0415\u041d\u0410] // \u041f\u0421-03: 51 25 26 / 31 10 44"}else{$("#radarResult").className="notice good tiny";$("#radarResult").textContent="[\u041f\u0421-03 \u041f\u041e\u0414\u0422\u0412\u0415\u0420\u0416\u0414\u0415\u041d\u0410] // 51 28 42 / 31 14 18 // \u041e\u0422\u041a\u0420\u042b\u0422 \u041f\u0420\u041e\u0424\u0418\u041b\u042c \u042f\u0414\u0420\u0410"}log("\u0421\u0412\u042f\u0417\u042c \u041f\u041e\u0414\u0422\u0412\u0415\u0420\u0416\u0414\u0415\u041d\u0410 // "+station.id.toUpperCase());save();renderStationConnection();renderRadarStation();drawAll();renderRadarProgress();unlock()};host.appendChild(confirm)
+}
+const previousStationConnectionRenderer=renderStationConnection;
+renderStationConnection=function(){previousStationConnectionRenderer();let connection=activeRadarConnection();if(connection)renderStationProtocol(connection)};
+const previousPointRegisterHandler=$("#registerPoint").onclick;
+$("#registerPoint").onclick=function(event){let lat=$("#registerLat").value.trim(),lon=$("#registerLon").value.trim();if(lat===pelenOnlyPoints[0].lat&&lon===pelenOnlyPoints[0].lon&&!state.triangulatorSolved.ps08&&!state.stationSolved.ps08){$("#registerPointResult").className="notice warning tiny";$("#registerPointResult").textContent="\u041f\u0421-03 \u0415\u0429\u0401 \u0417\u0410\u041a\u0420\u042b\u0422\u0410 // \u0421\u0412\u0415\u0414\u0418\u0422\u0415 \u041b\u0423\u0427\u0418 \u041f\u0421-08";return}previousPointRegisterHandler.call(this,event)};
+$("#decode").addEventListener("click",event=>{event.preventDefault();event.stopImmediatePropagation();let connection=activeRadarConnection(),station=connection&&connection.station;if(!station||!stationIsAvailable(station)){renderRadarStation();return}if(state.stationSolved[station.id]){$("#radarResult").textContent=protocolText.verified;return}if(state.stationDecoded[station.id]){$("#radarResult").textContent=protocolText.clueNeeded;return}let count=stationCaptureCount(station),decoder=$("#decoder").value.trim().toUpperCase(),azimuth=Number($("#azimuth").value);if(count<station.beacons.length||azimuth!==station.azimuth||!station.decoder.includes(decoder)){let missing=station.beacons.filter(beacon=>!stationCaptures(station).includes(beacon.id)).map(beacon=>beacon.id);$("#radarResult").className="notice warning tiny";$("#radarResult").textContent="\u0421\u0412\u0415\u0414\u0415\u041d\u0418\u0415 \u041d\u0415 \u041f\u0420\u0418\u041d\u042f\u0422\u041e // "+count+"/"+station.beacons.length+" // "+(missing.join(", ")||azimuth+"\u00b0 / "+(decoder||"?"));log("\u041e\u0428\u0418\u0411\u041a\u0410 \u0421\u0412\u0415\u0414\u0415\u041d\u0418\u042f // "+station.id.toUpperCase());return}state.stationDecoded[station.id]=true;if(station.id==="ps12")state.radarSolved=true;$("#radarResult").className="notice tiny";$("#radarResult").textContent=station.name+" // "+protocolText.clueNeeded;log("\u041f\u0415\u041b\u0415\u041d\u0413 \u0421\u0412\u0415\u0414\u0401\u041d // \u041e\u0416\u0418\u0414\u0410\u041d\u0418\u0415 \u0423\u041b\u0418\u041a\u0418 \u0418 \u0420\u0415\u041c\u041e\u041d\u0422\u0410 // "+station.id.toUpperCase());save();renderStationConnection();renderRadarProgress();drawRose();unlock()},true);
+const triangulationTargets={
+ ps12:{label:"ПС-08 // СТАРАЯ ПЕРЕПРАВА",lat:"51 26 50",lon:"31 11 03"},
+ ps08:{label:"ПС-03 // СЛЕПОЙ СТВОР",lat:"51 25 26",lon:"31 10 44"},
+ ps03:{label:"СЕКТОР-0 // КАНДИДАТ",lat:"51 28 42",lon:"31 14 18"}
+};
+state.triangulatorSolved=state.triangulatorSolved&&typeof state.triangulatorSolved==="object"?state.triangulatorSolved:{};
+state.triangulatorAngles=state.triangulatorAngles&&typeof state.triangulatorAngles==="object"?state.triangulatorAngles:{};
+let triangulationMigrationChanged=false;
+Object.keys(triangulationTargets).forEach(id=>{
+ state.triangulatorAngles[id]=state.triangulatorAngles[id]&&typeof state.triangulatorAngles[id]==="object"?state.triangulatorAngles[id]:{};
+ let target=triangulationTargets[id],registered=state.registeredPoints.some(point=>point.lat===target.lat&&point.lon===target.lon);
+ if(registered&&!state.triangulatorSolved[id]){state.triangulatorSolved[id]=true;triangulationMigrationChanged=true}
+});
+if(!tabs.some(tab=>tab[0]==="triangulator"))tabs.splice(tabs.findIndex(tab=>tab[0]==="s04"),0,["triangulator","04 // ТРИАНГУЛЯТОР",1]);
+const triangulationCenter={x:400,y:230};
+function triangulationOrigins(station){
+ return station.beacons.map((beacon,index)=>{let radians=beacon.az*Math.PI/180,distance=[175,195,215][index]||190;return{beacon,x:triangulationCenter.x-Math.sin(radians)*distance,y:triangulationCenter.y+Math.cos(radians)*distance}})
+}
+function triangulationRayEnd(origin,angle,width,height){
+ let radians=angle*Math.PI/180,dx=Math.sin(radians),dy=-Math.cos(radians),distances=[];
+ if(dx>0)distances.push((width-8-origin.x)/dx);else if(dx<0)distances.push((8-origin.x)/dx);
+ if(dy>0)distances.push((height-8-origin.y)/dy);else if(dy<0)distances.push((8-origin.y)/dy);
+ let distance=Math.min(...distances.filter(value=>value>=0));
+ return{x:origin.x+dx*distance,y:origin.y+dy*distance}
+}
+function intersectTriangulationRays(first,firstAngle,second,secondAngle){
+ let a=firstAngle*Math.PI/180,b=secondAngle*Math.PI/180,d1={x:Math.sin(a),y:-Math.cos(a)},d2={x:Math.sin(b),y:-Math.cos(b)},denominator=d1.x*d2.y-d1.y*d2.x;
+ if(Math.abs(denominator)<1e-8)return null;
+ let delta={x:second.x-first.x,y:second.y-first.y},t=(delta.x*d2.y-delta.y*d2.x)/denominator,u=(delta.x*d1.y-delta.y*d1.x)/denominator;
+ return{x:first.x+t*d1.x,y:first.y+t*d1.y,forward:t>=0&&u>=0}
+}
+function calculateTriangulation(station){
+ let angleMap=state.triangulatorAngles[station.id]||{},angles=station.beacons.map(beacon=>angleMap[beacon.id]===undefined?NaN:Number(angleMap[beacon.id]));
+ if(!angles.every(value=>Number.isInteger(value)&&value>=0&&value<=359))return{ready:false,converged:false,angles,intersections:[]};
+ let origins=triangulationOrigins(station),pairs=[[0,1],[0,2],[1,2]],intersections=pairs.map(([first,second])=>intersectTriangulationRays(origins[first],angles[first],origins[second],angles[second]));
+ if(intersections.some(point=>!point))return{ready:true,converged:false,angles,origins,intersections:[]};
+ let point={x:intersections.reduce((sum,item)=>sum+item.x,0)/intersections.length,y:intersections.reduce((sum,item)=>sum+item.y,0)/intersections.length},spread=Math.max(...intersections.map(item=>Math.hypot(item.x-point.x,item.y-point.y))),centerError=Math.hypot(point.x-triangulationCenter.x,point.y-triangulationCenter.y),forward=intersections.every(item=>item.forward),matches=angles.every((angle,index)=>angle===station.beacons[index].az),inside=point.x>=8&&point.x<=792&&point.y>=8&&point.y<=452;
+ return{ready:true,converged:forward&&inside&&spread<1.5&&centerError<1.5&&matches,angles,origins,intersections,point}
+}
+function drawTriangulator(){
+ let c=ctx("triangulationCanvas");if(!c)return;
+ let width=800,height=460;grid(c,width,height,40);
+ let connection=activeRadarConnection();
+ if(!connection){c.fillStyle="#8a765d";c.font="12px monospace";c.fillText("НЕТ ПОДКЛЮЧЁННОЙ СТАНЦИИ",245,232);return}
+ let station=connection.station,solution=calculateTriangulation(station),origins=solution.origins||triangulationOrigins(station),angles=solution.angles,color=solution.converged?"#4ade80":"#ff6b2b";
+ c.fillStyle="#8a765d";c.font="11px monospace";c.fillText("СХЕМА // "+station.name,14,20);
+ origins.forEach((origin,index)=>{let angle=angles[index];if(Number.isInteger(angle)&&angle>=0&&angle<=359){let end=triangulationRayEnd(origin,angle,width,height);c.strokeStyle=color;c.lineWidth=1.5;c.beginPath();c.moveTo(origin.x,origin.y);c.lineTo(end.x,end.y);c.stroke()}});
+ if(solution.intersections&&solution.intersections.length){solution.intersections.forEach(point=>{if(point.x<0||point.x>width||point.y<0||point.y>height)return;c.fillStyle=solution.converged?"#4ade80":"#f87171";c.beginPath();c.arc(point.x,point.y,3,0,Math.PI*2);c.fill()})}
+ origins.forEach(origin=>{c.fillStyle="#ffb74d";c.strokeStyle="#060709";c.lineWidth=2;c.beginPath();c.arc(origin.x,origin.y,7,0,Math.PI*2);c.fill();c.stroke();let right=origin.x<width/2;c.textAlign=right?"left":"right";c.fillStyle="#e9c88f";c.font="11px monospace";c.fillText(origin.beacon.id,origin.x+(right?11:-11),origin.y-7);c.fillStyle="#8a765d";c.font="10px monospace";c.fillText("АЗИМУТ "+(Number.isInteger(angles[station.beacons.indexOf(origin.beacon)])?String(angles[station.beacons.indexOf(origin.beacon)]).padStart(3,"0")+"°":"---"),origin.x+(right?11:-11),origin.y+8)});
+ if(solution.converged||state.triangulatorSolved[station.id]){let point=solution.point||triangulationCenter;c.strokeStyle="#4ade80";c.lineWidth=2;c.beginPath();c.moveTo(point.x-9,point.y);c.lineTo(point.x+9,point.y);c.moveTo(point.x,point.y-9);c.lineTo(point.x,point.y+9);c.stroke();c.fillStyle="#4ade80";c.font="11px monospace";c.textAlign="left";c.fillText("X",point.x+10,point.y-10)}
+ c.textAlign="left";c.fillStyle="#8a765d";c.font="10px monospace";c.fillText("АЗИМУТЫ ОТСЧИТЫВАЮТСЯ ПО ЧАСОВОЙ СТРЕЛКЕ ОТ СЕВЕРА",14,height-12)
+}
+function renderTriangulator(){
+ let host=$("#triangulationControls"),button=$("#triangulateSolve"),status=$("#triangulationStatus"),coordinate=$("#triangulationCoordinate"),connection=activeRadarConnection();
+ if(!host||!button||!status||!coordinate)return;
+ host.innerHTML="";button.disabled=true;
+ if(!connection){status.className="notice tiny";status.textContent="ОЖИДАНИЕ // ВЫБЕРИТЕ ПОДКЛЮЧЁННУЮ ПОДСТАНЦИЮ";coordinate.className="notice tiny";coordinate.textContent="КООРДИНАТЫ НЕ ОПРЕДЕЛЕНЫ";drawTriangulator();return}
+ let station=connection.station,angles=state.triangulatorAngles[station.id]||{},solved=!!state.triangulatorSolved[station.id],canUse=stationIsAvailable(station)&&!!state.stationDecoded[station.id];
+ station.beacons.forEach(beacon=>{
+  let label=document.createElement("label"),input=document.createElement("input");label.className="tiny muted";label.textContent=beacon.id+" // АЗИМУТНЫЙ ОРИЕНТИР, °";input.type="number";input.min="0";input.max="359";input.step="1";input.placeholder="000";input.autocomplete="off";input.style.display="block";input.style.width="100%";input.style.marginTop="5px";input.value=angles[beacon.id]===undefined?"":String(angles[beacon.id]);input.disabled=!canUse||solved;input.setAttribute("aria-label","Азимутный ориентир маяка "+beacon.id);input.oninput=()=>{let values=state.triangulatorAngles[station.id];if(input.value==="")delete values[beacon.id];else values[beacon.id]=Number(input.value);let result=calculateTriangulation(station),ready=canUse&&!solved&&result.ready;button.disabled=!ready;status.className="notice tiny";status.textContent=!canUse?"СНАЧАЛА СВЕДИТЕ ПЕЛЕНГ ТЕКУЩЕЙ СТАНЦИИ":!result.ready?"ВНЕСИТЕ ТРИ УГЛА В ДИАПАЗОНЕ 000–359°":result.converged?"ЛУЧИ СОШЛИСЬ // ЗАФИКСИРУЙТЕ РЕЗУЛЬТАТ":"ЛУЧИ НЕ СХОДЯТСЯ В РАСЧЁТНОМ СЕКТОРЕ";drawTriangulator();save()};host.appendChild(label);host.appendChild(input)
+ });
+ let solution=calculateTriangulation(station),ready=canUse&&!solved&&solution.ready;button.disabled=!ready;
+ if(solved){let target=triangulationTargets[station.id];status.className="notice good tiny";status.textContent="[ ТРИАНГУЛЯЦИЯ ЗАВЕРШЕНА ]";coordinate.className="notice good tiny";coordinate.textContent="[ КООРДИНАТА ЗАФИКСИРОВАНА ] "+target.label+" // "+target.lat+" / "+target.lon}
+ else{coordinate.className="notice tiny";coordinate.textContent="КООРДИНАТЫ НЕ ОПРЕДЕЛЕНЫ";status.className=canUse?"notice tiny":"notice warning tiny";status.textContent=!stationIsAvailable(station)?"СЕКТОР ЕЩЁ НЕ ДОСТУПЕН":!state.stationDecoded[station.id]?"СНАЧАЛА СВЕДИТЕ ПЕЛЕНГ ТЕКУЩЕЙ СТАНЦИИ":solution.ready?(solution.converged?"ЛУЧИ СОШЛИСЬ // НАЖМИТЕ «СВЕСТИ ЛУЧИ»":"ЛУЧИ НЕ СХОДЯТСЯ В РАСЧЁТНОМ СЕКТОРЕ"):"ВНЕСИТЕ ТРИ УГЛА ИЗ ПОКАЗАНИЙ ПЕЛЕНГАТОРА"}
+ button.onclick=()=>{let current=activeRadarConnection(),active=current&&current.station;if(!active||active.id!==station.id||!canUse)return;let result=calculateTriangulation(active);if(!result.ready||!result.converged){status.className="notice warning tiny";status.textContent="ЛУЧИ НЕ СХОДЯТСЯ В РАСЧЁТНОМ СЕКТОРЕ // СВЕРЬТЕ ВВЕДЁННЫЕ УГЛЫ";drawTriangulator();return}state.triangulatorSolved[station.id]=true;let target=triangulationTargets[station.id];log("ТРИАНГУЛЯЦИЯ // "+station.id.toUpperCase()+" // "+target.lat+" / "+target.lon);tone(920,.16);save();renderStationConnection()}
+ drawTriangulator()
+}
+renderRadarProgress=function(){
+ let connection=activeRadarConnection(),host=$("#pelenChain");
+ if(!host)return;
+ host.innerHTML="";
+ if(!connection){let item=document.createElement("div");item.textContent="НЕТ ПОДКЛЮЧЁННОЙ ПОДСТАНЦИИ";host.appendChild(item);return}
+ let station=connection.station,captured=stationCaptures(station)||[],count=captured.length,decoded=!!state.stationDecoded[station.id];
+ station.beacons.forEach(beacon=>{let item=document.createElement("div"),done=captured.includes(beacon.id);item.className=done?"done":"";item.textContent=beacon.id+" // "+(done?"СИГНАЛ СНЯТ":"ОЖИДАНИЕ");host.appendChild(item)});
+ $("#radarStepCapture").classList.toggle("done",count===station.beacons.length);$("#radarStepCapture").classList.toggle("active",count<station.beacons.length);
+ $("#radarStepBearing").classList.toggle("active",count===station.beacons.length&&!decoded);$("#radarStepBearing").classList.toggle("done",decoded);
+ $("#radarStepDecode").classList.toggle("active",count===station.beacons.length&&!decoded);$("#radarStepDecode").classList.toggle("done",decoded)
+};
+if(triangulationMigrationChanged)save();
+const previousStationProtocolForTriangulation=renderStationProtocol;
+renderStationProtocol=function(connection){
+ previousStationProtocolForTriangulation(connection);
+ let station=connection.station,definition=stationProtocolDefinitions[station.id],host=$("#stationProtocol");
+ if(!state.stationSolved[station.id]&&state.stationDecoded[station.id]&&state.archiveRead.includes(definition.clue)&&state.stationRepairSolved[station.id]&&!state.triangulatorSolved[station.id]){host.innerHTML="";let heading=document.createElement("div");heading.className="eyebrow";heading.textContent=station.name+" // МАЯКИ ЭТОЙ ПОДСТАНЦИИ";host.appendChild(heading);let status=document.createElement("p");status.className="notice tiny";status.textContent="РЕМОНТ ГОТОВ // ОЖИДАНИЕ СХОЖДЕНИЯ ТРЁХ ЛУЧЕЙ";host.appendChild(status);let open=document.createElement("button");open.type="button";open.textContent="[ ОТКРЫТЬ ТРИАНГУЛЯТОР ]";open.onclick=()=>showTab("triangulator");host.appendChild(open);return}
+ let confirm=Array.from(host.querySelectorAll("button")).find(button=>button.textContent===protocolText.confirm);
+ if(confirm&&confirm.onclick){let previousConfirm=confirm.onclick;confirm.onclick=function(event){if(!state.triangulatorSolved[station.id]){showTab("triangulator");return}previousConfirm.call(this,event);if(station.id==="ps08")$("#radarResult").textContent="[ПС-08 ПОДТВЕРЖДЕНА // ПС-03 ДОСТУПНА]";else if(station.id==="ps03")$("#radarResult").textContent="[ПС-03 ПОДТВЕРЖДЕНА // ПРОФИЛЬ ЯДРА ОТКРЫТ В С-04]"}}
+};
+const previousPointRegisterForTriangulation=$("#registerPoint").onclick;
+$("#registerPoint").onclick=function(event){
+ let lat=$("#registerLat").value.trim(),lon=$("#registerLon").value.trim(),required=Object.keys(triangulationTargets).find(id=>triangulationTargets[id].lat===lat&&triangulationTargets[id].lon===lon);
+ if(required&&!state.triangulatorSolved[required]){$("#registerPointResult").className="notice warning tiny";$("#registerPointResult").textContent="КООРДИНАТА НЕ ПОДТВЕРЖДЕНА // СВЕДИТЕ ТРИ ЛУЧА В ТРИАНГУЛЯТОРЕ";log("РГП-7 // ОТКАЗ // НЕТ РЕЗУЛЬТАТА ТРИАНГУЛЯЦИИ");return}
+ previousPointRegisterForTriangulation.call(this,event)
+};
+const previousShowTabForProtocol=showTab;
+showTab=function(id){previousShowTabForProtocol(id);if(id==="manifest")renderStationConnection()};
+const previousShowTabForTriangulator=showTab;
+showTab=function(id){previousShowTabForTriangulator(id);if(id==="triangulator")renderTriangulator()};
+const previousStationRendererForTriangulator=renderStationConnection;
+renderStationConnection=function(){previousStationRendererForTriangulator();renderTriangulator();renderRadarProgress()};
+const stationSurveySpecs={
+ps12:{clue:"calibration",readings:[["-42.1 dB","+0.2°"],["-41.8 dB","+0.2°"],["-42.0 dB","+0.1°"],["-41.9 dB","+0.2°"],["-41.7 dB","+0.2°"]],question:"Какой устойчивый компонент остаётся после вычитания фона?",answer:"steady",options:[["steady","Ровная несущая и возвратный импульс"],["echo","Запаздывающее эхо с растущим сдвигом"],["drift","Провал огибающей и координатный снос"]],medianDb:-41.9,medianDeclination:.2,payload:"КОД ВОЗВРАТА: RETURN-12 // ВЕКТОР УХОДИТ К СТАРОЙ ПЕРЕПРАВЕ"},
+ps08:{clue:"anom",readings:[["-37.0 dB","−7.0°"],["-43.2 dB","−7.3°"],["-38.4 dB","−7.1°"],["-45.0 dB","−7.4°"],["-40.1 dB","−7.2°"]],question:"Что объясняет чередование основного импульса и слабой копии?",answer:"echo",options:[["steady","Стабильная несущая без эха"],["echo","Запаздывающее эхо и магнитное смещение"],["drift","Нулевой отклик с координатным сносом"]],medianDb:-40.1,medianDeclination:-7.2,payload:"ПОПРАВКА КОМПАСА: +7.2° // ЭХО УХОДИТ К СЕКЦИИ 03"},
+ps03:{clue:"radar",readings:[["-44.0 dB","+0.0°"],["-52.1 dB","+0.3°"],["-47.4 dB","−0.2°"],["-56.0 dB","+0.4°"],["-49.2 dB","−0.1°"]],question:"Как классифицировать провалы огибающей на внешнем рубеже?",answer:"drift",options:[["steady","Ровная несущая и возвратный импульс"],["echo","Запаздывающее эхо и магнитное смещение"],["drift","Нулевой отклик и дрейф координат"]],medianDb:-49.2,medianDeclination:0,payload:"НУЛЕВОЙ ОТКЛИК // ВОЗВРАТНЫЙ СИГНАЛ НЕ УКАЗЫВАЕТ НА ИСТОЧНИК"}
+};
+stationIsAvailable=function(station){if(station.id==="ps12")return true;if(station.id==="ps08")return!!state.triangulatorSolved.ps12;if(station.id==="ps03")return!!state.triangulatorSolved.ps08;return false};
+protocolAnom.available=()=>!!state.triangulatorSolved.ps12||!!state.stationSolved.ps12;
+protocolRadar.available=()=>!!state.triangulatorSolved.ps08||!!state.stationSolved.ps08;
+archiveRenderKey="";renderArchive();
+const previousSignalGameForTriangulation=renderSignalGame;
+renderSignalGame=function(){previousSignalGameForTriangulation();let connection=activeRadarConnection(),station=connection&&connection.station;if(station&&!stationIsAvailable(station)){$("#signalGameHint").textContent="СЕКТОР ЗАКРЫТ // СВЕДИТЕ ЛУЧИ ПРЕДЫДУЩЕЙ СТАНЦИИ И ЗАРЕГИСТРИРУЙТЕ КООРДИНАТУ В РГП-7";$("#signalGameStatus").textContent="ОЖИДАНИЕ ТРИАНГУЛЯЦИИ"}};
+delete state.stationDwellSeconds;
+state.stationSurvey=state.stationSurvey&&typeof state.stationSurvey==="object"?state.stationSurvey:{};
+["ps12","ps08","ps03"].forEach(id=>{
+ let survey=state.stationSurvey[id];
+ if(!survey||typeof survey!=="object")survey={};
+let samples=Array.isArray(survey.samples)?survey.samples.filter(sample=>sample&&Number.isInteger(sample.index)&&sample.index>=0&&sample.index<stationSurveySpecs[id].readings.length).sort((a,b)=>a.index-b.index):[];
+survey.samples=samples.filter((sample,index)=>sample.index===index).slice(0,stationSurveySpecs[id].readings.length).map(sample=>({index:sample.index}));
+survey.decoded=survey.version===2&&survey.decoded===true;
+survey.version=2;
+ state.stationSurvey[id]=survey
+});
+save();
+function stationWorkReady(id){return!!state.stationSolved[id]||state.stationSurvey[id].decoded}
+function renderStationWorkPanel(station,host){
+let panel=document.createElement("section");panel.id="stationWorkPanel";panel.dataset.stationId=station.id;panel.className="panel";panel.style.marginTop="12px";
+let title=document.createElement("div");title.className="eyebrow";title.textContent="РАСШИФРОВКА СИГНАЛЬНОГО СЛЕДА // "+station.name;panel.appendChild(title);
+let status=document.createElement("p");status.id="stationWorkStatus";status.className="notice tiny";panel.appendChild(status);
+let instructions=document.createElement("p");instructions.className="tiny muted";instructions.textContent="Это не ожидание таймера: снимайте показания сразу. Затем сопоставьте их с записью станции, найдите медианы двух рядов и определите тип сигнала. Архив, ремонт и триангуляция — отдельные задачи; запись нужна для ремонта и расшифровки, а триангуляция может открыть следующую станцию заранее.";panel.appendChild(instructions);
+let survey=state.stationSurvey[station.id],spec=stationSurveySpecs[station.id],samples=document.createElement("div");samples.className="mono-box tiny";samples.id="stationSurveySamples";panel.appendChild(samples);
+survey.samples.forEach((sample,index)=>{let reading=spec.readings[sample.index],row=document.createElement("div");row.textContent="ОТСЧЁТ "+String(index+1).padStart(2,"0")+" // "+reading[0]+" // СКЛОНЕНИЕ "+reading[1];samples.appendChild(row)});
+let clueStatus=document.createElement("p");clueStatus.id="stationClueStatus";clueStatus.className="tiny muted";panel.appendChild(clueStatus);
+if(!state.stationSolved[station.id]){
+ let sampleButton=document.createElement("button");sampleButton.id="stationSampleButton";sampleButton.type="button";sampleButton.onclick=()=>{let current=activeRadarConnection(),active=current&&current.station;if(!active||active.id!==station.id||!state.stationDecoded[station.id])return;let progress=state.stationSurvey[station.id];if(progress.samples.length>=spec.readings.length)return;progress.samples.push({index:progress.samples.length});log("СЧИТАНИЕ СИГНАЛА // "+station.id.toUpperCase()+" // "+progress.samples.length+"/"+spec.readings.length);tone(620,.08);save();renderStationConnection()};panel.appendChild(sampleButton);
+ if(survey.samples.length===spec.readings.length&&!survey.decoded){
+  let clueRead=state.archiveRead.includes(spec.clue);clueStatus.textContent=clueRead?"АРХИВНАЯ УЛИКА СВЕРЕНА // "+spec.clue.toUpperCase():"НУЖНА АРХИВНАЯ УЛИКА // ПРОВЕРЬТЕ СМЕННЫЙ АРХИВ";
+  if(!clueRead){let archiveButton=document.createElement("button");archiveButton.type="button";archiveButton.textContent="[ ПЕРЕЙТИ К АРХИВУ ]";archiveButton.onclick=()=>showTab("archive");panel.appendChild(archiveButton)}
+  let question=document.createElement("p");question.className="tiny";question.textContent="ДЕШИФРОВОЧНЫЙ ЛИСТ // "+spec.question;panel.appendChild(question);
+  let form=document.createElement("div");form.className="grid2 coordinate-inputs";form.style.marginTop="8px";panel.appendChild(form);
+  let diagnosisLabel=document.createElement("label");diagnosisLabel.textContent="ТИП ПОЛЕЗНОГО СИГНАЛА";let diagnosis=document.createElement("select");diagnosis.id="stationDiagnosis";let placeholder=document.createElement("option");placeholder.value="";placeholder.textContent="-- ВЫБРАТЬ ГИПОТЕЗУ --";diagnosis.appendChild(placeholder);spec.options.forEach(([value,label])=>{let option=document.createElement("option");option.value=value;option.textContent=label;diagnosis.appendChild(option)});diagnosisLabel.appendChild(diagnosis);form.appendChild(diagnosisLabel);
+  let dbLabel=document.createElement("label");dbLabel.textContent="МЕДИАНА ЗАТУХАНИЯ, dB";let dbInput=document.createElement("input");dbInput.id="stationMedianDb";dbInput.type="number";dbInput.step="0.1";dbInput.inputMode="decimal";dbInput.placeholder="СЧИТАТЬ ПО 5 ОТСЧЁТАМ";dbLabel.appendChild(dbInput);form.appendChild(dbLabel);
+  let declinationLabel=document.createElement("label");declinationLabel.textContent="МЕДИАНА СКЛОНЕНИЯ, °";let declinationInput=document.createElement("input");declinationInput.id="stationMedianDeclination";declinationInput.type="number";declinationInput.step="0.1";declinationInput.inputMode="decimal";declinationInput.placeholder="СЧИТАТЬ ПО 5 ОТСЧЁТАМ";declinationLabel.appendChild(declinationInput);form.appendChild(declinationLabel);
+  let method=document.createElement("p");method.className="tiny muted";method.textContent="Для каждого столбца упорядочите пять значений и возьмите среднее по порядку (третье). Не усредняйте и не исправляйте склонение до сверки с записью.";panel.appendChild(method);
+  let result=document.createElement("p");result.id="stationSurveyResult";result.className="notice tiny hidden";panel.appendChild(result);
+  let solve=document.createElement("button");solve.id="stationDecodeButton";solve.type="button";solve.textContent="[ СВЕСТИ И РАСШИФРОВАТЬ ]";solve.disabled=!clueRead;solve.onclick=()=>{let db=Number(dbInput.value),declination=Number(declinationInput.value),correctDiagnosis=diagnosis.value===spec.answer,correctDb=dbInput.value.trim()!==""&&Number.isFinite(db)&&Math.abs(db-spec.medianDb)<.051,correctDeclination=declinationInput.value.trim()!==""&&Number.isFinite(declination)&&Math.abs(declination-spec.medianDeclination)<.051;result.classList.remove("hidden");if(!correctDiagnosis||!correctDb||!correctDeclination){result.className="notice warning tiny";result.textContent="КЛЮЧ НЕ СОШЁЛСЯ // ПРОВЕРЬТЕ ТИП СИГНАЛА И ОБА ЦЕНТРАЛЬНЫХ ПОКАЗАНИЯ";log("ОШИБКА ДЕШИФРОВКИ // "+station.id.toUpperCase());return}survey.decoded=true;log("СИГНАЛЬНЫЙ ПАКЕТ РАСШИФРОВАН // "+station.id.toUpperCase());save();renderStationConnection()};panel.appendChild(solve)
+ }else if(survey.decoded){clueStatus.className="notice good tiny";clueStatus.textContent=spec.payload}
+}else{status.textContent="ПРОТОКОЛ СТАНЦИИ УЖЕ ЗАКРЫТ";clueStatus.className="notice good tiny";clueStatus.textContent=spec.payload+" // СТАНЦИЯ ПОДТВЕРЖДЕНА"}
+host.appendChild(panel);updateStationWorkUI()
+}
+function updateStationWorkUI(){
+let panel=$("#stationWorkPanel");if(!panel)return;
+let id=panel.dataset.stationId,survey=state.stationSurvey[id],spec=stationSurveySpecs[id],status=$("#stationWorkStatus"),sampleButton=$("#stationSampleButton"),confirm=Array.from($("#stationProtocol").querySelectorAll("button")).find(button=>button.textContent===protocolText.confirm);
+status.className=stationWorkReady(id)?"notice good tiny":"notice warning tiny";
+status.textContent=state.stationSolved[id]?"[ ПРОТОКОЛ ЗАВЕРШЁН // ПЕРЕХОД УЖЕ ПОДТВЕРЖДЁН ]":survey.decoded?"[ ПАКЕТ РАСШИФРОВАН // ПРОВЕРЬТЕ РЕМОНТ И ТРИАНГУЛЯЦИЮ ]":"СЧИТАНО ОТСЧЁТОВ: "+survey.samples.length+"/"+spec.readings.length+" // ТАЙМЕР ОЖИДАНИЯ ОТКЛЮЧЁН";
+if(sampleButton){sampleButton.disabled=!state.stationDecoded[id]||survey.samples.length>=spec.readings.length;sampleButton.textContent=survey.samples.length>=spec.readings.length?"[ РЯД ПОЛНЫЙ // 5/5 ]":"[ СНЯТЬ ОТСЧЁТ "+(survey.samples.length+1)+"/5 ]"}
+if(confirm)confirm.disabled=!stationWorkReady(id)
+}
+const previousStationProtocolForDwell=renderStationProtocol;
+renderStationProtocol=function(connection){
+ previousStationProtocolForDwell(connection);
+let station=connection.station,host=$("#stationProtocol");renderStationWorkPanel(station,host);
+ let confirm=Array.from(host.querySelectorAll("button")).find(button=>button.textContent===protocolText.confirm);
+if(confirm&&confirm.onclick){let previousConfirm=confirm.onclick;confirm.disabled=!stationWorkReady(station.id);confirm.onclick=function(event){if(!stationWorkReady(station.id)){event.preventDefault();log("ПЕРЕХОД ЗАКРЫТ // ПАКЕТ НЕ РАСШИФРОВАН // "+station.id.toUpperCase());updateStationWorkUI();return}previousConfirm.call(this,event)}}
+};
+renderStationConnection();renderRadarStation();renderTriangulator();renderNav();
+$("#archiveEntries").addEventListener("click",event=>{
+ const openButton=event.target.closest("button[data-open-record]");
+ if(!openButton)return;
+ openArchiveId=openButton.dataset.openRecord;
+ markArchiveRead(openArchiveId);
+},true);
+const previousArchiveReaderForAutoRead=renderArchiveReader;
+renderArchiveReader=function(){
+ previousArchiveReaderForAutoRead();
+ const status=$("#readerReadStatus");
+ if(status&&openArchiveId&&state.archiveRead.includes(openArchiveId))status.textContent="[ОТКРЫТИЕ ЗАПИСИ АВТОМАТИЧЕСКИ ФИКСИРУЕТ ПРОЧТЕНИЕ]";
+};
+const beaconTuningSpecs={
+ "EXP-01":{mode:"sweep",name:"ОКНО ЗАХВАТА",hint:"СВЕРЬТЕ РИТМ СМЕННОЙ ЗАПИСИ И УДЕРЖИТЕ ИМПУЛЬС В ОКНЕ.",clue:"calibration"},
+ "BUS-12":{mode:"busnull",name:"СВЕДЕНИЕ ШИН ПО ОСЦИЛЛОГРАММЕ",hint:"НАБЛЮДАЙТЕ ЗА РАСХОЖДЕНИЕМ ФАЗ И СВЕДИТЕ СИГНАЛЫ.",clue:"calibration"},
+ "RETURN-12":{mode:"sequence",name:"ВОЗВРАТНАЯ ПОСЛЕДОВАТЕЛЬНОСТЬ",hint:"СЛУШАЙТЕ САМ СИГНАЛ И ПОВТОРИТЕ ЕГО РИТМ.",clue:"calibration"},
+ "ANOM-04":{mode:"compass",name:"КОМПЕНСАТОР СКЛОНЕНИЯ",hint:"СВЕРЬТЕ НАБЛЮДЕНИЕ КОМПАСА С ПОЛЕВОЙ ЗАПИСЬЮ.",clue:"anom"},
+ "BRIDGE-08":{mode:"bridge",name:"МОСТОВАЯ КОММУТАЦИЯ",hint:"ВОССТАНОВИТЕ ПУТЬ СИГНАЛА ПО СХЕМЕ И ЗАПИСИ О ПЕРЕПРАВЕ.",clue:"anom"},
+ "ECHO-08":{mode:"echo",name:"ПОВТОРНОЕ ЭХО",hint:"СВЕРЬТЕ ЧИСЛО ОТРАЖЕНИЙ С ПОЛЕВОЙ ЗАПИСЬЮ.",clue:"anom"},
+ "UAV-STOP":{mode:"stabilize",name:"ТЕЛЕМЕТРИЯ БОРТА",hint:"ОПРЕДЕЛИТЕ ПРИЧИНУ ОСТАНОВКИ ПО ОТЧЁТУ ОБ ОБЛЁТЕ.",clue:"radar"},
+ "NULL-03":{mode:"null",name:"НУЛЕВОЙ МОСТ",hint:"СВЕДИТЕ ДВА КАНАЛА ПО ОСЦИЛЛОГРАММЕ ДО ГАШЕНИЯ ОСТАТКА.",clue:"radar"},
+ "DRIFT-03":{mode:"drift",name:"СНЯТИЕ КООРДИНАТНОГО СНОСА",hint:"СОПОСТАВЬТЕ ОТМЕТКИ С ТЕЛЕМЕТРИЕЙ И НАЙДИТЕ ПОВТОР.",clue:"radar"}
+};
+const beaconCalibrationPanel=document.createElement("section");
+beaconCalibrationPanel.id="beaconCalibrationPanel";
+beaconCalibrationPanel.className="beacon-calibration hidden";
+$("#signalGame").insertBefore(beaconCalibrationPanel,$("#signalTrack"));
+const beaconCalibrationAnswers=Object.create(null);
+let beaconSequenceToken=0;
+const previousSignalGameForCalibration=renderSignalGame;
+function signalDeclination(beacon){return Number(beacon.declination.replace("−","-").replace("°",""))}
+function azimuthDigits(beacon){return String(beacon.az).padStart(3,"0").split("").map(Number)}
+function pulseSequence(beacon){return azimuthDigits(beacon).map(digit=>digit%3+1)}
+function calibrationControl(tag,attributes,text){
+ const element=document.createElement(tag);
+ Object.keys(attributes||{}).forEach(key=>element.setAttribute(key,attributes[key]));
+ if(text!==undefined)element.textContent=text;
+ return element;
+}
+function renderBeaconCalibration(beacon,spec){
+ const panel=$("#beaconCalibrationPanel"),answer=beaconCalibrationAnswers[beacon.id]||{};
+ panel.innerHTML="";
+ const title=calibrationControl("div",{class:"eyebrow"},"МЕТОД СНЯТИЯ // "+spec.name);
+ const hint=calibrationControl("p",{class:"tiny muted"},spec.hint);
+ panel.append(title,hint);
+ const row=calibrationControl("div",{class:"calibration-row"});
+ const setRange=(label,min,max,step,value,answerKey,unit)=>{
+  const wrap=calibrationControl("label",{class:"tiny"},label);
+  const input=calibrationControl("input",{type:"range",min,max,step,value,"aria-label":label});
+  const output=calibrationControl("output",{},value+unit);
+  input.addEventListener("input",()=>{output.value=input.value+unit;output.textContent=input.value+unit;beaconCalibrationAnswers[beacon.id]=beaconCalibrationAnswers[beacon.id]||{};beaconCalibrationAnswers[beacon.id][answerKey]=Number(input.value)});
+  wrap.append(input,output);row.appendChild(wrap);
+ };
+ if(spec.mode==="busnull"){
+  const label=calibrationControl("label",{class:"tiny"},"ФАЗОВАЯ ПОДСТРОЙКА");
+  const slider=calibrationControl("input",{type:"range",min:0,max:359,step:1,value:answer.busPhase===undefined?0:answer.busPhase,"aria-label":"Фазовая подстройка шин"});
+  const current=calibrationControl("output",{},"0°");
+  const status=calibrationControl("div",{class:"notice tiny","aria-live":"polite"},"ОЖИДАНИЕ // НУЖНО СВЕСТИ ДВЕ ВОЛНЫ");
+  const scope=calibrationControl("canvas",{width:760,height:170,"aria-label":"Осциллограмма двух фаз шин"});
+  const row=calibrationControl("div",{class:"calibration-row"});
+  label.append(slider,current);row.appendChild(label);panel.append(scope,row,status);
+  const drawBusScope=()=>{
+   const value=Number(slider.value),signed=((value-beacon.az+540)%360)-180,residual=Math.abs(signed);
+   beaconCalibrationAnswers[beacon.id]={busPhase:value};
+   current.value=value+"°";current.textContent=value+"°";
+   status.className=residual===0?"notice good tiny":"notice tiny";
+   status.textContent=residual===0?"[ НУЛЬ БИЕНИЙ // ШИНЫ СВЕДЕНЫ ]":"ОСТАТОК БИЕНИЙ: "+Math.round(residual)+"° // ИЩИТЕ МИНИМУМ ПО ОГИБАЮЩЕЙ";
+   const context=scope.getContext("2d"),width=scope.width,height=scope.height,center=height/2,phase=(value-beacon.az)*Math.PI/180;
+   context.clearRect(0,0,width,height);context.fillStyle="#060709";context.fillRect(0,0,width,height);
+   context.strokeStyle="rgba(255,183,77,.12)";context.lineWidth=1;
+   for(let x=0;x<=width;x+=40){context.beginPath();context.moveTo(x,0);context.lineTo(x,height);context.stroke()}
+   for(let y=10;y<height;y+=30){context.beginPath();context.moveTo(0,y);context.lineTo(width,y);context.stroke()}
+   [[0,"#4ade80"],[phase,"#ffb74d"]].forEach(([offset,color])=>{context.strokeStyle=color;context.lineWidth=1.6;context.beginPath();for(let x=0;x<=width;x++){const y=center-Math.sin(x/width*Math.PI*4+offset)*height*.3;if(x===0)context.moveTo(x,y);else context.lineTo(x,y)}context.stroke()});
+  };
+  slider.addEventListener("input",drawBusScope);drawBusScope();
+ }else if(spec.mode==="sequence"){
+  const replay=calibrationControl("button",{type:"button"},"[ ПРОСЛУШАТЬ ПОСЛЕДОВАТЕЛЬНОСТЬ ]");
+  const clear=calibrationControl("button",{type:"button"},"[ СБРОСИТЬ ВВОД ]");
+  const lamps=calibrationControl("div",{class:"beacon-lamps","aria-label":"Три импульсных канала"});
+  const padRow=calibrationControl("div",{class:"calibration-row"});
+  const status=calibrationControl("output",{class:"tiny"},"ПОВТОРЕНО: 0/3");
+  const sequence=[];
+  [0,1,2].forEach(index=>lamps.appendChild(calibrationControl("i",{class:"beacon-lamp","aria-hidden":"true"})));
+  [1,2,3].forEach(channel=>{
+   const pad=calibrationControl("button",{type:"button",class:"beacon-sequence-pad","aria-label":"Импульс канала "+channel},"КАНАЛ "+channel);
+   pad.onclick=()=>{
+    if(sequence.length>=3)return;
+    sequence.push(channel);
+    pad.classList.add("lit");
+    setTimeout(()=>pad.classList.remove("lit"),180);
+    status.textContent="ПОВТОРЕНО: "+sequence.length+"/3";
+    beaconCalibrationAnswers[beacon.id]={sequence:sequence.slice()};
+   };
+   padRow.appendChild(pad);
+  });
+  replay.onclick=()=>{
+   const token=++beaconSequenceToken,pattern=pulseSequence(beacon),lampNodes=Array.from(lamps.children);
+   pattern.forEach((channel,index)=>setTimeout(()=>{
+    if(token!==beaconSequenceToken)return;
+    const lamp=lampNodes[channel-1];lamp.classList.add("lit");tone(360+channel*140,.11,"sine",.025);
+    setTimeout(()=>lamp.classList.remove("lit"),170);
+   },index*420));
+  };
+  clear.onclick=()=>{sequence.length=0;delete beaconCalibrationAnswers[beacon.id];status.textContent="ПОВТОРЕНО: 0/3";padRow.querySelectorAll(".beacon-sequence-pad").forEach(pad=>pad.classList.remove("lit"))};
+  panel.append(replay,clear,lamps,padRow,status);
+ }else if(spec.mode==="compass"){
+  setRange("ПОПРАВКА КОМПАСА, °",-12,12,.1,answer.correction===undefined?0:answer.correction,"correction","°");
+ }else if(spec.mode==="bridge"){
+  const grid=calibrationControl("div",{class:"beacon-switch-grid"});
+  const stages=["ВХОДНОЙ РЕПЕР","МОСТОВАЯ ОПОРА","ДАЛЬНИЙ ОТКЛИК"],nodes=["ANOM-04","BRIDGE-08","ECHO-08"];
+  stages.forEach((stage,index)=>{
+   const label=calibrationControl("label",{class:"tiny"},stage);
+   const select=calibrationControl("select",{"aria-label":stage});
+   select.appendChild(calibrationControl("option",{value:""},"-- ВЫБРАТЬ УЗЕЛ --"));
+   nodes.forEach(id=>select.appendChild(calibrationControl("option",{value:id},id)));
+   select.value=answer.bridge?answer.bridge[index]||"":"";
+   select.addEventListener("change",()=>{beaconCalibrationAnswers[beacon.id]=beaconCalibrationAnswers[beacon.id]||{};beaconCalibrationAnswers[beacon.id].bridge=Array.from(grid.querySelectorAll("select"),item=>item.value)});
+   label.appendChild(select);grid.appendChild(label);
+  });
+  panel.appendChild(grid);
+ }else if(spec.mode==="echo"){
+  const label=calibrationControl("label",{class:"tiny"},"ЧИСЛО ПОВТОРНЫХ ОТРАЖЕНИЙ");
+  const select=calibrationControl("select",{"aria-label":"Число повторных отражений"});
+  select.appendChild(calibrationControl("option",{value:""},"-- СВЕРИТЬ ПО ЖУРНАЛУ --"));
+  [0,1,2,3].forEach(count=>select.appendChild(calibrationControl("option",{value:count},String(count))));
+  select.value=answer.echoRepeats===undefined?"":String(answer.echoRepeats);
+  select.addEventListener("change",()=>{beaconCalibrationAnswers[beacon.id]={echoRepeats:Number(select.value)}});
+  label.appendChild(select);panel.appendChild(label);
+ }else if(spec.mode==="stabilize"){
+  const label=calibrationControl("label",{class:"tiny"},"СОБЫТИЕ, КОТОРОЕ ЗАФИКСИРОВАЛО ОСТАНОВКУ");
+  const select=calibrationControl("select",{"aria-label":"Событие остановки борта"});
+  select.appendChild(calibrationControl("option",{value:""},"-- ВЫБРАТЬ ПО ТЕЛЕМЕТРИИ --"));
+  [["barometer","ПАДЕНИЕ ПОКАЗАНИЙ БАРОМЕТРА"],["coordinate-repeat","ПОВТОР КООРДИНАТЫ"],["uncommanded-turn","РАЗВОРОТ БЕЗ КОМАНДЫ"]].forEach(([value,text])=>select.appendChild(calibrationControl("option",{value},text)));
+  select.value=answer.stopEvent||"";
+  select.addEventListener("change",()=>{beaconCalibrationAnswers[beacon.id]={stopEvent:select.value}});
+  label.appendChild(select);panel.appendChild(label);
+ }else if(spec.mode==="null"){
+  const scope=calibrationControl("canvas",{width:760,height:170,"aria-label":"Осциллограмма нулевого моста"});
+  const row=calibrationControl("div",{class:"calibration-row"});
+  const status=calibrationControl("div",{class:"notice tiny","aria-live":"polite"},"ОЖИДАНИЕ // СВЕДИТЕ КАНАЛЫ");
+  const controls=["gainI","gainII"].map((key,index)=>{
+   const label=calibrationControl("label",{class:"tiny"},"УСИЛЕНИЕ КАНАЛА "+(index===0?"I":"II"));
+   const slider=calibrationControl("input",{type:"range",min:0,max:100,step:1,value:answer[key]===undefined?(index===0?32:68):answer[key],"aria-label":"Усиление канала "+(index===0?"I":"II")});
+   const output=calibrationControl("output",{},slider.value);
+   label.append(slider,output);row.appendChild(label);return{key,slider,output};
+  });
+  const drawNullBridge=()=>{
+   const first=Number(controls[0].slider.value),second=Number(controls[1].slider.value),residual=Math.abs(first-second);
+   beaconCalibrationAnswers[beacon.id]={gainI:first,gainII:second};
+   controls.forEach(control=>{control.output.value=control.slider.value;control.output.textContent=control.slider.value});
+   status.className=residual===0?"notice good tiny":"notice tiny";
+   status.textContent=residual===0?"[ НУЛЕВОЙ ОТКЛИК // МОСТ СВЕДЁН ]":"ОСТАТОЧНЫЙ УРОВЕНЬ: "+residual+" // СОВМЕСТИТЕ ОГИБАЮЩИЕ";
+   const context=scope.getContext("2d"),width=scope.width,height=scope.height,center=height/2;
+   context.clearRect(0,0,width,height);context.fillStyle="#060709";context.fillRect(0,0,width,height);
+   context.strokeStyle="rgba(255,183,77,.12)";context.lineWidth=1;
+   for(let x=0;x<=width;x+=40){context.beginPath();context.moveTo(x,0);context.lineTo(x,height);context.stroke()}
+   const amplitudes=[[first/100,"#4ade80",0],[second/100,"#ffb74d",Math.PI],[Math.abs(first-second)/100,"#f87171",0]];
+   amplitudes.forEach(([amplitude,color,offset])=>{context.strokeStyle=color;context.lineWidth=1.5;context.beginPath();for(let x=0;x<=width;x++){const y=center-Math.sin(x/width*Math.PI*4+offset)*amplitude*height*.42;if(x===0)context.moveTo(x,y);else context.lineTo(x,y)}context.stroke()});
+  };
+  controls.forEach(control=>control.slider.addEventListener("input",drawNullBridge));
+  panel.append(scope,row,status);drawNullBridge();
+ }else if(spec.mode==="drift"){
+  const observations=[["02:17:09","51 25 26 / 31 10 44"],["02:17:31","51 25 26 / 31 10 44"],["02:17:46","51 25 27 / 31 10 45"]];
+  const list=calibrationControl("div",{class:"mono-box tiny"});
+  observations.forEach(([time,coords],index)=>{
+   const label=calibrationControl("label",{class:"calibration-row tiny"});
+   const input=calibrationControl("input",{type:"checkbox",value:index,"aria-label":"Выбрать отсчёт "+(index+1)});
+   input.checked=!!(answer.repeated&&answer.repeated.includes(index));
+   input.addEventListener("change",()=>{beaconCalibrationAnswers[beacon.id]=beaconCalibrationAnswers[beacon.id]||{};beaconCalibrationAnswers[beacon.id].repeated=Array.from(list.querySelectorAll("input:checked"),item=>Number(item.value)).sort((a,b)=>a-b)});
+   label.append(input,calibrationControl("span",{},time+" // "+coords));list.appendChild(label);
+  });
+  panel.appendChild(list);
+ }
+ if(row.children.length)panel.appendChild(row);
+}
+function beaconCalibrationIsCorrect(beacon,spec){
+ const answer=beaconCalibrationAnswers[beacon.id]||{},declination=signalDeclination(beacon);
+ if(spec.mode==="busnull")return answer.busPhase===beacon.az;
+ if(spec.mode==="sequence")return JSON.stringify(answer.sequence)===JSON.stringify(pulseSequence(beacon));
+ if(spec.mode==="compass")return Number.isFinite(answer.correction)&&Math.abs(answer.correction+declination)<.051;
+ if(spec.mode==="bridge")return JSON.stringify(answer.bridge)===JSON.stringify(["ANOM-04","BRIDGE-08","ECHO-08"]);
+ if(spec.mode==="echo")return answer.echoRepeats===2;
+ if(spec.mode==="stabilize")return answer.stopEvent==="uncommanded-turn";
+ if(spec.mode==="null")return Number.isFinite(answer.gainI)&&Number.isFinite(answer.gainII)&&Math.abs(answer.gainI-answer.gainII)<=1;
+ if(spec.mode==="drift")return JSON.stringify(answer.repeated)===JSON.stringify([0,1]);
+ return false;
+}
+renderSignalGame=function(){
+ previousSignalGameForCalibration();
+ const connection=activeRadarConnection(),station=connection&&connection.station,beacon=getActiveBeacon(),track=$("#signalTrack"),scale=$("#signalGame .signal-scale"),button=$("#captureSignal");
+ if(!station||!stationIsAvailable(station)||!beacon){track.classList.add("hidden");if(scale)scale.classList.add("hidden");$("#beaconCalibrationPanel").classList.add("hidden");return}
+ const spec=beaconTuningSpecs[beacon.id];
+ if(!spec){track.classList.remove("hidden");if(scale)scale.classList.remove("hidden");$("#beaconCalibrationPanel").classList.add("hidden");return}
+ $("#signalGame .eyebrow").textContent="СНЯТИЕ СИГНАЛА // "+spec.name;
+ $("#signalGameHint").textContent=spec.hint;
+ if(spec.mode==="sweep"){
+  track.classList.remove("hidden");if(scale)scale.classList.remove("hidden");$("#beaconCalibrationPanel").classList.add("hidden");
+  $("#signalGameHint").textContent=beacon.id+" // "+beacon.label+" // ДОЖДИТЕСЬ ПРОХОДА РАЗВЁРТКИ ЧЕРЕЗ ОКНО ЗАХВАТА.";
+  button.textContent="[ СНЯТЬ СИГНАЛ ]";
+ }else{
+  track.classList.add("hidden");if(scale)scale.classList.add("hidden");$("#beaconCalibrationPanel").classList.remove("hidden");
+  button.textContent="[ ПОДТВЕРДИТЬ НАСТРОЙКУ ]";
+  renderBeaconCalibration(beacon,spec);
+ }
+};
+$("#captureSignal").onclick=function(){
+ const connection=activeRadarConnection(),station=connection&&connection.station,beacon=getActiveBeacon();
+ if(!station||!stationIsAvailable(station)||!beacon)return;
+ const spec=beaconTuningSpecs[beacon.id];
+ if(spec&&spec.clue&&!stationCaptures(station).includes(beacon.id)&&!state.archiveRead.includes(spec.clue)){
+  $("#signalGameStatus").textContent="[ ЗАПИСЬ НЕ ИЗУЧЕНА // ПРОВЕРЬТЕ АРХИВ ПЕРЕД СНЯТИЕМ СИГНАЛА ]";
+  return;
+ }
+ if(!spec||spec.mode==="sweep"){finishSignalCapture();return}
+ if(stationCaptures(station).includes(beacon.id)){renderSignalGame();return}
+ if(!beaconCalibrationIsCorrect(beacon,spec)){
+  $("#signalGameStatus").textContent="НАСТРОЙКА НЕ СОШЛАСЬ // СВЕРЬТЕ ПОКАЗАНИЯ И ПОВТОРИТЕ";
+  log("ОШИБКА КАЛИБРОВКИ // "+beacon.id);
+  tone(190,.16,"sawtooth",.025);
+  return;
+ }
+ stationCaptures(station).push(beacon.id);
+ if(station.id==="ps12"&&!state.beacons.includes(beacon.id))state.beacons.push(beacon.id);
+ $("#signalGameStatus").textContent="[ НАСТРОЙКА ЗАФИКСИРОВАНА // "+beacon.id+" ]";
+ $("#beaconReadout").textContent+="\n[ СИГНАЛ СНЯТ // ПАКЕТ ДОБАВЛЕН В ПАМЯТЬ ПРИЁМНИКА ]";
+ log("СИГНАЛ СНЯТ // "+station.id.toUpperCase()+" // "+beacon.id);
+ tone(920,.12);
+ save();
+ renderRadarStation();
+};
+const radarMapCanvas=canvas("radarPointMap"),radarMapPanel=radarMapCanvas.closest(".panel");
+radarMapPanel.querySelector(".eyebrow").textContent="КАРТА СТАНЦИИ // ЛОКАЛЬНЫЕ МАЯКИ";
+radarMapPanel.querySelector("h2").textContent="Схема текущей подстанции";
+radarMapCanvas.setAttribute("aria-label","Карта текущей подстанции с тремя маяками");
+radarMapPanel.querySelector(".map-hint").textContent="ПЕРЕТАСКИВАЙТЕ КАРТУ // ЩЁЛКНИТЕ ПО МАЯКУ ДЛЯ ВЫБОРА";
+let stationMapHitTargets=[],stationMapAnimationFrame=0;
+const stationMapLayouts={
+ ps12:[[116,132],[362,126],[226,342]],
+ ps08:[[112,116],[365,214],[138,332]],
+ ps03:[[350,104],[115,226],[352,334]]
+};
+function drawStationMap(timestamp){
+ const c=ctx("radarPointMap");if(!c)return;
+ const w=480,h=430,cx=240,cy=215;
+ grid(c,w,h,32);
+ stationMapHitTargets=[];
+ c.save();c.beginPath();c.rect(0,0,w,h);c.clip();c.translate(mapPan.x,mapPan.y);
+ const connection=activeRadarConnection(),station=connection&&connection.station;
+ if(!station||!stationIsAvailable(station)){
+  c.fillStyle="#8a765d";c.font="12px monospace";
+  c.fillText(station?"СЕКТОР ЗАБЛОКИРОВАН":"НЕТ НАСТРОЕННОЙ ТОЧКИ ПРИЁМА",72,cy-8);
+  c.fillText("СХЕМА ПОЯВИТСЯ ПОСЛЕ УСТАНОВКИ СВЯЗИ",65,cy+16);
+  c.restore();c.fillStyle="#8a765d";c.font="11px monospace";c.fillText("N ↑",12,20);return;
+ }
+ const features={ps12:"СОСНОВАЯ ПРОСЕКА",ps08:"СТАРАЯ ПЕРЕПРАВА",ps03:"СЛЕПОЙ СТВОР"};
+ c.strokeStyle="rgba(255,183,77,.16)";c.lineWidth=1;
+ for(let ring=0;ring<6;ring++){c.beginPath();c.ellipse(cx,cy,44+ring*25,30+ring*20,-.16,0,Math.PI*2);c.stroke()}
+ if(station.id==="ps08"){
+  c.beginPath();c.moveTo(20,cy+92);c.bezierCurveTo(120,cy+28,150,cy+145,250,cy+82);c.bezierCurveTo(330,cy+30,374,cy+122,462,cy+57);
+  c.strokeStyle="rgba(96,164,166,.38)";c.lineWidth=13;c.stroke();c.strokeStyle="rgba(132,197,196,.48)";c.lineWidth=1;c.stroke();
+  c.beginPath();c.moveTo(180,cy+100);c.lineTo(220,cy+65);c.moveTo(188,cy+108);c.lineTo(228,cy+73);c.strokeStyle="rgba(255,183,77,.42)";c.lineWidth=3;c.stroke();
+ }else if(station.id==="ps12"){
+  c.fillStyle="rgba(74,222,128,.2)";for(let i=0;i<24;i++){let x=22+(i*79)%440,y=28+(i*53)%360;c.beginPath();c.arc(x,y,2+(i%3),0,Math.PI*2);c.fill()}
+  c.beginPath();c.moveTo(18,cy+128);c.bezierCurveTo(140,cy+84,288,cy+170,462,cy+98);c.setLineDash([5,6]);c.strokeStyle="rgba(255,183,77,.34)";c.lineWidth=2;c.stroke();c.setLineDash([]);
+ }else{
+  c.beginPath();c.arc(cx,cy,174,-.85,2.1);c.setLineDash([7,7]);c.strokeStyle="rgba(248,113,113,.38)";c.lineWidth=2;c.stroke();c.setLineDash([]);
+  for(let i=0;i<8;i++){let x=35+i*58;c.beginPath();c.moveTo(x,cy+92);c.lineTo(x+24,cy+71);c.strokeStyle="rgba(248,113,113,.14)";c.stroke()}
+ }
+ c.fillStyle="rgba(197,166,118,.72)";c.font="9px monospace";c.fillText(features[station.id]||"ПОЛЕВОЙ УЧАСТОК",14,cy+194);
+ const sweep=(timestamp||performance.now())*.00045;
+ c.beginPath();c.moveTo(cx,cy);c.lineTo(cx+Math.sin(sweep)*185,cy-Math.cos(sweep)*145);c.strokeStyle="rgba(74,222,128,.25)";c.lineWidth=1;c.stroke();
+ c.beginPath();c.ellipse(cx,cy,177,142,-.16,0,Math.PI*2);c.setLineDash([4,7]);c.strokeStyle="rgba(255,107,43,.34)";c.stroke();c.setLineDash([]);
+ const captured=stationCaptures(station);
+ station.beacons.forEach((beacon,index)=>{
+  const position=(stationMapLayouts[station.id]||stationMapLayouts.ps12)[index],x=position[0],y=position[1],selected=state.selectedBeacon===beacon.id,done=captured.includes(beacon.id);
+  c.beginPath();c.moveTo(cx,cy);c.lineTo(x,y);c.strokeStyle=selected?"rgba(255,183,77,.55)":done?"rgba(74,222,128,.38)":"rgba(255,107,43,.3)";c.lineWidth=selected?2:1;c.setLineDash(selected?[]:[4,5]);c.stroke();c.setLineDash([]);
+  const color=selected?"#ffb74d":done?"#4ade80":"#ff6b2b";
+  const pulse=(timestamp||performance.now())/950+index*.37,phase=pulse-Math.floor(pulse);
+  c.globalAlpha=(1-phase)*.55;c.strokeStyle=color;c.lineWidth=1;c.beginPath();c.arc(x,y,7+phase*20,0,Math.PI*2);c.stroke();c.globalAlpha=1;
+  c.fillStyle=color;c.shadowColor=color;c.shadowBlur=selected?16:9;c.beginPath();c.arc(x,y,selected?7:5,0,Math.PI*2);c.fill();c.shadowBlur=0;
+  c.strokeStyle=color;c.beginPath();c.arc(x,y,selected?12:9,0,Math.PI*2);c.stroke();
+  c.fillStyle="#e8c996";c.font="10px monospace";c.textAlign=x>=cx?"left":"right";c.fillText(beacon.id,x+(x>=cx?12:-12),y-5);
+  c.fillStyle=done?"#4ade80":"#8a765d";c.font="8px monospace";c.fillText(done?"АЗ "+String(beacon.az).padStart(3,"0")+"°":"ОЖИДАНИЕ",x+(x>=cx?12:-12),y+8);
+  stationMapHitTargets.push({beacon,x:x+mapPan.x,y:y+mapPan.y});
+ });
+ c.textAlign="center";c.fillStyle="#ff6b2b";c.shadowColor="#ff6b2b";c.shadowBlur=14;c.fillRect(cx-8,cy-8,16,16);c.shadowBlur=0;
+ c.strokeStyle="#ffb74d";c.strokeRect(cx-13,cy-13,26,26);
+ c.fillStyle="#f1d3a0";c.font="10px monospace";c.fillText(station.id.toUpperCase(),cx,cy+25);
+ c.fillStyle="#8a765d";c.font="8px monospace";c.fillText(connection.point.lat+" / "+connection.point.lon,cx,cy+38);
+ c.textAlign="left";c.fillStyle="#e8c996";c.font="10px monospace";c.fillText(station.name,12,16);
+ c.restore();c.fillStyle="#8a765d";c.font="11px monospace";c.fillText("N ↑",12,34);c.fillText("ПУЛЬС // ЗЕЛЁНЫЙ: СНЯТ · ЯНТАРЬ: ВЫБРАН · КРАСНЫЙ: ОЖИДАНИЕ",12,h-12);
+}
+const drawRegisteredPointMapOn=drawPointMapOn;
+drawPointMapOn=function(canvasId){if(canvasId==="radarPointMap"){drawStationMap(performance.now());return}drawRegisteredPointMapOn(canvasId)};
+radarMapCanvas.addEventListener("click",event=>{
+ const rect=radarMapCanvas.getBoundingClientRect(),x=(event.clientX-rect.left)*480/rect.width,y=(event.clientY-rect.top)*430/rect.height;
+ const target=stationMapHitTargets.reduce((nearest,item)=>Math.hypot(x-item.x,y-item.y)<Math.hypot(x-nearest.x,y-nearest.y)?item:nearest,stationMapHitTargets[0]);
+ if(target&&Math.hypot(x-target.x,y-target.y)<28)chooseStationBeacon(target.beacon);
+});
+const previousStationBeaconChoiceForMap=chooseStationBeacon;
+chooseStationBeacon=function(beacon){previousStationBeaconChoiceForMap(beacon);drawPointMap()};
+beaconClick=chooseStationBeacon;
+const previousRadarRendererForMap=renderRadarStation;
+renderRadarStation=function(){previousRadarRendererForMap();drawPointMap()};
+function animateStationMap(timestamp){
+ stationMapAnimationFrame=0;
+ if(!$("#radar").classList.contains("active"))return;
+ if(!document.hidden)drawStationMap(timestamp);
+ if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches)stationMapAnimationFrame=requestAnimationFrame(animateStationMap);
+}
+function startStationMapAnimation(){
+ drawStationMap(performance.now());
+ if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches&&!stationMapAnimationFrame)stationMapAnimationFrame=requestAnimationFrame(animateStationMap);
+}
+const previousShowTabForStationMap=showTab;
+showTab=function(id){
+ previousShowTabForStationMap(id);
+ if(id==="radar"){drawPointMap();startStationMapAnimation()}
+ else if(stationMapAnimationFrame){cancelAnimationFrame(stationMapAnimationFrame);stationMapAnimationFrame=0}
+};
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&$("#radar").classList.contains("active"))startStationMapAnimation()});
+if($("#radar").classList.contains("active"))startStationMapAnimation();
+renderArchive();
+renderSignalGame();
+renderRadarStation();
 })();
 </script>
 </body>
